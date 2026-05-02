@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() { return request.auth != null; }
+    function isEmailVerified() { return isSignedIn() && request.auth.token.get('email_verified', false) == true; }
+    function isAdmin() { 
+      return isSignedIn() && (
+        request.auth.token.email == 'zikrullahk96@gmail.com' ||
+        request.auth.token.get('email', '') == 'zikrullahk96@gmail.com' ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('isAdmin', false) == true)
+      ); 
+    }
+    function isSeller() {
+      return isSignedIn() && (
+        isAdmin() || (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', 'buyer') == 'seller'
+        )
+      );
+    }
+    function isOwner(data) { return isSignedIn() && data.get('userId', '') == request.auth.uid; }
+    function isSellerOf(data) { return isSignedIn() && data.get('sellerIds', []).hasAny([request.auth.uid]); }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // --- Products ---
+    function isValidProduct(data) {
+      return data.keys().hasAll(['name', 'price', 'category', 'imageUrl']) 
+             && data.name is string && data.name.size() < 200
+             && data.price is number && data.price >= 0
+             && data.category is string
+             && data.imageUrl is string
+             && (data.keys().hasAny(['description']) ? data.description is string : true)
+             && (data.keys().hasAny(['color']) ? data.color is string : true)
+             && (data.keys().hasAny(['stock']) ? data.stock is int : true)
+             && (data.keys().hasAny(['sellerId']) ? data.sellerId is string : true);
+    }
+
+    match /products/{productId} {
+      allow read: if true; // Publicly viewable
+      allow create: if (isAdmin() || isSeller()) && isValidProduct(incoming()) 
+                   && (!incoming().keys().hasAll(['sellerId']) || incoming().sellerId == request.auth.uid || isAdmin());
+      allow update: if (isAdmin() || (isSeller() && existing().sellerId == request.auth.uid)) 
+                   && isValidProduct(incoming());
+      allow delete: if isAdmin() || (isSeller() && existing().sellerId == request.auth.uid);
+
+      // --- Reviews ---
+      function isValidReview(data) {
+        return data.keys().hasAll(['userId', 'userName', 'rating', 'comment', 'createdAt'])
+               && data.userId == request.auth.uid
+               && data.rating >= 1 && data.rating <= 5
+               && data.comment is string && data.comment.size() < 1000
+               && data.createdAt == request.time;
+      }
+
+      match /reviews/{reviewId} {
+        allow read: if true;
+        allow create: if isSignedIn() && isValidReview(incoming());
+        allow delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      }
+    }
+
+    // --- Users ---
+    function isValidUser(data) {
+      return data.keys().hasAll(['email', 'role', 'isAdmin'])
+             && (data.email == request.auth.token.get('email', '') || isAdmin())
+             && data.role in ['buyer', 'seller']
+             && data.isAdmin is bool;
+    }
+
+    match /users/{userId} {
+      allow list: if isAdmin();
+      allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if (isSignedIn() && ((request.auth.uid == userId && isValidUser(incoming()) 
+                   && (isAdmin() || incoming().isAdmin == (request.auth.token.email == 'zikrullahk96@gmail.com' || request.auth.token.get('email', '') == 'zikrullahk96@gmail.com')))))
+                   || isAdmin();
+      allow update: if (isSignedIn() && request.auth.uid == userId && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'avatarUrl', 'updatedAt'])) 
+                   || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // --- Orders ---
+    function isValidOrder(data) {
+      return data.keys().hasAll(['customerName', 'phone', 'address', 'items', 'totalAmount', 'status', 'createdAt', 'userId', 'sellerIds'])
+             && data.customerName is string && data.customerName.size() < 200
+             && data.phone is string && data.phone.size() < 50
+             && data.address is string && data.address.size() < 1000
+             && data.items is list
+             && data.sellerIds is list
+             && data.totalAmount is number
+             && data.status in ['Pending', 'Confirmed', 'Shipped', 'Delivered']
+             && (data.userId == request.auth.uid || isAdmin())
+             && (data.createdAt == request.time || isAdmin());
+    }
+
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || 
+        isAdmin() || 
+        (resource.data.keys().hasAll(['sellerIds']) && request.auth.uid in resource.data.sellerIds)
+      );
+      allow create: if isSignedIn() && isValidOrder(incoming());
+      allow update: if (isSignedIn() && resource.data.userId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['paymentProofUrl']))
+                    || ((isAdmin() || (isSignedIn() && request.auth.uid in existing().get('sellerIds', []))) && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) && (incoming().get('updatedAt', null) == request.time || isAdmin()));
+      allow delete: if isAdmin();
+    }
+  }
+}
