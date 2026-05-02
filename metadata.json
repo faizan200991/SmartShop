@@ -1,0 +1,6 @@
+{
+  "name": "SmartShop",
+  "description": "A high-performance Shopee-inspired e-commerce storefront featuring real-time order tracking, customer product reviews, persistent wishlist, and a comprehensive admin management dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
