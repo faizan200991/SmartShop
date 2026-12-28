@@ -8,7 +8,7 @@ import { ShoppingCart, User, Package, LayoutDashboard, LogOut, Menu, X, Shopping
 import { motion, AnimatePresence } from 'motion/react';
 import { useCart } from './context/CartContext';
 import { useWishlist } from './context/WishlistContext';
-import { auth, signOut } from './firebase';
+import { auth, signOut, placeholderImage } from './demoBackend';
 
 import { Home } from './pages/Home';
 import { Cart } from './pages/Cart';
@@ -47,9 +47,9 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-10">
             <Link to="/" className="text-gray-600 hover:text-brand font-semibold transition-colors">{t.nav.home}</Link>
             {user && <Link to="/orders" className="text-gray-600 hover:text-brand font-semibold transition-colors">{t.nav.orders}</Link>}
-            {user && (
+            {user && (isAdmin || isSeller) && (
               <Link to="/admin" className="bg-slate-100 text-slate-800 px-4 py-2 rounded-xl font-bold flex items-center gap-2 hover:bg-slate-200 transition-all">
-                <LayoutDashboard size={18} /> 
+                <LayoutDashboard size={18} />
                 {isAdmin ? t.nav.dashboard : isSeller ? 'Seller Center' : 'Dashboard'}
               </Link>
             )}
@@ -58,13 +58,13 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-6">
             {/* Language Switcher */}
             <div className="flex bg-slate-50 p-1 rounded-xl border border-slate-100">
-              <button 
+              <button
                 onClick={() => setLanguage('en')}
                 className={`px-3 py-1 rounded-lg text-[10px] font-black transition-all ${language === 'en' ? 'bg-white shadow-sm text-brand' : 'text-slate-400 hover:text-slate-600'}`}
               >
                 EN
               </button>
-              <button 
+              <button
                 onClick={() => setLanguage('ms')}
                 className={`px-3 py-1 rounded-lg text-[10px] font-black transition-all ${language === 'ms' ? 'bg-white shadow-sm text-brand' : 'text-slate-400 hover:text-slate-600'}`}
               >
@@ -89,16 +89,16 @@ const Navbar = () => {
                 </span>
               )}
             </Link>
-            
+
             {user ? (
               <div className="flex items-center gap-4 bg-slate-50 pl-2 pr-4 py-1.5 rounded-full border border-slate-100">
                 <div className="w-9 h-9 rounded-full bg-white p-0.5 border border-slate-200 shadow-sm overflow-hidden">
-                  <img 
-                    src={profile?.avatarUrl || user.photoURL || `https://ui-avatars.com/api/?name=${profile?.displayName || user.displayName || user.email}`} 
-                    alt="Profile" 
+                  <img
+                    src={profile?.avatarUrl || user.photoURL || placeholderImage}
+                    alt="Profile"
                     className="w-full h-full rounded-full object-cover"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${profile?.displayName || user.displayName || user.email}`;
+                      (e.target as HTMLImageElement).src = placeholderImage;
                     }}
                   />
                 </div>
@@ -111,7 +111,7 @@ const Navbar = () => {
                 </button>
               </div>
             ) : (
-              <button 
+              <button
                 onClick={() => navigate('/login')}
                 className="bg-brand text-white px-6 py-2.5 rounded-2xl font-bold shadow-lg shadow-brand/20 hover:bg-brand-dark hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2"
               >
@@ -140,7 +140,7 @@ const Navbar = () => {
       {/* Mobile Nav */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -155,23 +155,23 @@ const Navbar = () => {
                   {t.nav.orders}
                 </Link>
               )}
-              {user && (
+              {user && (isAdmin || isSeller) && (
                 <Link to="/admin" onClick={() => setIsOpen(false)} className="block px-4 py-3 text-lg font-bold text-brand hover:bg-brand-light rounded-2xl">
                   {isAdmin ? t.nav.dashboard : isSeller ? 'Seller Center' : 'Dashboard'}
                 </Link>
               )}
-              
+
               <div className="pt-4 border-t border-slate-50">
                  <div className="flex justify-between items-center px-4 mb-4">
                     <span className="text-xs font-black text-slate-400 uppercase tracking-widest">Language</span>
                     <div className="flex bg-slate-50 p-1 rounded-xl">
-                      <button 
+                      <button
                         onClick={() => setLanguage('en')}
                         className={`px-4 py-1.5 rounded-lg text-xs font-black transition-all ${language === 'en' ? 'bg-white shadow-sm text-brand' : 'text-slate-400'}`}
                       >
                         ENG
                       </button>
-                      <button 
+                      <button
                         onClick={() => setLanguage('ms')}
                         className={`px-4 py-1.5 rounded-lg text-xs font-black transition-all ${language === 'ms' ? 'bg-white shadow-sm text-brand' : 'text-slate-400'}`}
                       >
@@ -181,7 +181,7 @@ const Navbar = () => {
                  </div>
 
                  {user ? (
-                   <button 
+                   <button
                     onClick={() => {
                       signOut(auth);
                       setIsOpen(false);
@@ -191,7 +191,7 @@ const Navbar = () => {
                     <LogOut size={20} /> {t.nav.logout}
                   </button>
                  ) : (
-                   <Link 
+                   <Link
                     to="/login"
                     onClick={() => setIsOpen(false)}
                     className="w-full flex items-center justify-center gap-2 px-4 py-4 bg-brand text-white font-bold rounded-2xl shadow-lg shadow-brand/20"
@@ -216,6 +216,7 @@ export default function App() {
           <CartProvider>
             <BrowserRouter>
               <div className="min-h-screen bg-white font-sans selection:bg-brand/10 selection:text-brand">
+                <div className="bg-amber-50 text-amber-900 text-center px-4 py-2 text-xs font-bold">Educational demo — fictional data, no real payments. <Link to="/login" className="underline">Switch demo role</Link></div>
                 <Toaster position="top-center" richColors closeButton />
               <Routes>
                 <Route path="/login" element={<Login />} />

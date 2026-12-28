@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { db, collection, query, where, orderBy, onSnapshot, handleFirestoreError, OperationType } from '../firebase';
+import { db, collection, query, where, orderBy, onSnapshot, handleFirestoreError, OperationType } from '../demoBackend';
 import { useAuth } from '../context/AuthContext';
 import { Order } from '../types';
 import { Package, Clock, Truck, CheckCheck, ExternalLink } from 'lucide-react';
@@ -30,7 +30,7 @@ export const OrderTracking = () => {
     if (!user) return;
 
     const q = query(
-      collection(db, 'orders'), 
+      collection(db, 'orders'),
       where('userId', '==', user.uid),
       orderBy('createdAt', 'desc')
     );
@@ -53,7 +53,7 @@ export const OrderTracking = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
       <h1 className="text-4xl font-black mb-12 font-display">{t.tracking.title}</h1>
-      
+
       {loading ? (
         <div className="space-y-6">
           {[...Array(3)].map((_, i) => (
@@ -74,9 +74,9 @@ export const OrderTracking = () => {
                 <div className="p-8">
                   <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8">
                     <div>
-                      <span className="text-xs font-black uppercase tracking-[0.2em] text-slate-300">{t.tracking.orderId}: {order.id.slice(0, 8)}</span>
+                      <span className="text-xs font-black uppercase tracking-[0.2em] text-slate-300">{t.tracking.orderId}: {order.id.toUpperCase()}</span>
                       <p className="text-sm text-slate-400 font-bold mt-1 uppercase italic">
-                        {t.tracking.placedOn} {order.createdAt?.toDate ? format(order.createdAt.toDate(), 'PPP p') : 'Recent'}
+                        {t.tracking.placedOn} {order.createdAt ? format(new Date(order.createdAt), 'PPP p') : 'Recent'}
                       </p>
                     </div>
                     <div className={`flex items-center gap-2 px-6 py-2 rounded-2xl font-black ${STATUS_COLORS[order.status]}`}>
@@ -111,22 +111,15 @@ export const OrderTracking = () => {
                           <p className="text-brand font-black text-xs mt-3 bg-brand/5 inline-block px-3 py-1 rounded-full border border-brand/10">{order.phone}</p>
                         </div>
                       </div>
-                      
+
                       <div>
                         <h4 className="text-xs font-black uppercase tracking-[0.2em] text-slate-300 mb-4">{t.tracking.paymentStatus}</h4>
-                        <a 
-                          href={order.paymentProofUrl} 
-                          target="_blank" 
-                          rel="noreferrer"
-                          className="bg-slate-900 text-white inline-flex items-center gap-3 px-6 py-3 rounded-2xl font-black text-xs hover:bg-black transition-all shadow-lg shadow-slate-200"
-                        >
-                          {t.tracking.viewReceipt} <ExternalLink size={16} />
-                        </a>
+                        <span className="inline-flex rounded-xl bg-slate-100 px-4 py-3 text-xs font-bold text-slate-600">Simulated order — no payment collected</span>
                       </div>
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Visual Progress Bar */}
                 <div className="bg-slate-100 h-3 w-full flex">
                   {['Pending', 'Confirmed', 'Shipped', 'Delivered'].map((s, i, arr) => {

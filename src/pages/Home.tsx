@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { db, collection, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../firebase';
+import { db, collection, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../demoBackend';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
@@ -110,12 +110,12 @@ export const Home = () => {
             className="absolute inset-0"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10" />
-            <motion.img 
+            <motion.img
               initial={{ scale: 1.05 }}
               animate={{ scale: 1 }}
               transition={{ duration: 6, ease: "easeOut" }}
-              src={HERO_SLIDES[currentSlide].image} 
-              alt="Promotion" 
+              src={HERO_SLIDES[currentSlide].image}
+              alt="Promotion"
               className="w-full h-full object-cover"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
@@ -126,7 +126,7 @@ export const Home = () => {
 
         <div className="absolute inset-0 z-20 flex items-center">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <motion.div 
+            <motion.div
               key={currentSlide}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -177,9 +177,9 @@ export const Home = () => {
         <div className="sticky top-[85px] bg-white/90 backdrop-blur-md rounded-3xl p-3 mb-10 z-40 shadow-sm border border-slate-100 flex flex-col md:flex-row gap-4 items-center">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={20} />
-            <input 
-              type="text" 
-              placeholder={t.home.searchPlaceholder} 
+            <input
+              type="text"
+              placeholder={t.home.searchPlaceholder}
               className="w-full pl-12 pr-4 py-3.5 bg-slate-50 rounded-2xl focus:ring-2 focus:ring-brand focus:bg-white transition-all outline-none font-medium border-transparent"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -198,7 +198,7 @@ export const Home = () => {
                 {cat}
               </button>
             ))}
-            <button 
+            <button
               onClick={() => setIsFilterOpen(!isFilterOpen)}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl font-bold transition-all ${
                 isFilterOpen ? "bg-black text-white" : "bg-slate-50 text-slate-500 hover:bg-slate-100"
@@ -212,7 +212,7 @@ export const Home = () => {
         {/* Advanced Filters */}
         <AnimatePresence>
           {isFilterOpen && (
-            <motion.div 
+            <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -236,10 +236,10 @@ export const Home = () => {
               </div>
               <div>
                 <label className="block text-xs font-black uppercase tracking-widest text-slate-400 mb-4">Julat Harga: SEHINGGA RM{priceRange[1]}</label>
-                <input 
-                  type="range" 
-                  min="0" 
-                  max="2000" 
+                <input
+                  type="range"
+                  min="0"
+                  max="2000"
                   step="50"
                   value={priceRange[1]}
                   onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
@@ -264,7 +264,7 @@ export const Home = () => {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
             {filteredProducts.map((product) => (
-              <motion.div 
+              <motion.div
                 layout
                 key={product.id}
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -274,9 +274,9 @@ export const Home = () => {
                 className="group bg-white rounded-[32px] p-3 border border-slate-100 hover:shadow-2xl hover:shadow-brand/10 transition-all duration-300 relative h-full flex flex-col cursor-pointer"
               >
                 <div className="relative aspect-square overflow-hidden rounded-[24px] bg-slate-50 mb-3 shrink-0">
-                  <img 
-                    src={product.imageUrl} 
-                    alt={product.name} 
+                  <img
+                    src={product.imageUrl}
+                    alt={product.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
@@ -292,8 +292,8 @@ export const Home = () => {
                       {t.home.offer}
                     </span>
                   </div>
-                  
-                  <button 
+
+                  <button
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleWishlist(product);
@@ -304,8 +304,8 @@ export const Home = () => {
                   >
                     <Heart size={18} fill={isInWishlist(product.id) ? "currentColor" : "none"} />
                   </button>
-                  
-                  <button 
+
+                  <button
                     onClick={(e) => {
                       e.stopPropagation();
                       addToCart(product);
@@ -318,14 +318,14 @@ export const Home = () => {
                     <ShoppingCart size={20} />
                   </button>
                 </div>
-                
+
                 <div className="px-1 flex flex-col h-full justify-between">
                   <div>
                     <h3 className="text-sm font-bold text-slate-800 line-clamp-2 leading-tight mb-1 group-hover:text-brand transition-colors">
                       {product.name}
                     </h3>
                   </div>
-                  
+
                   <div className="mt-2">
                     <div className="flex items-center gap-1.5 mb-1.5">
                       <div className="bg-emerald-50 text-emerald-600 p-0.5 rounded border border-emerald-100">
@@ -333,13 +333,13 @@ export const Home = () => {
                       </div>
                       <span className="text-[10px] font-bold text-emerald-600">{t.home.freeShipping}</span>
                     </div>
-                    
+
                     <div className="flex justify-between items-end">
                       <div className="flex flex-col">
-                        <span className="text-[10px] font-bold text-slate-400 line-through">RM{Math.floor(product.price * 1.5)}</span>
+
                         <span className="text-base font-black text-brand tracking-tighter">RM{product.price}</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-medium">1.2k+ {t.home.sold}</span>
+                      <span className="text-[10px] text-slate-400 font-medium">{product.stock ?? 0} in stock</span>
                     </div>
                   </div>
                 </div>

@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible problem in the educational demo
+labels: [bug]
+body:
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Use fictional data only; never include credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps and environment
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
