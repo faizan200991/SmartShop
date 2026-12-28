@@ -56,7 +56,7 @@ export const Wishlist = () => {
                 alt={product.name} 
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
+                  (e.target as HTMLImageElement).src = "/demo/product-fallback.svg";
                 }}
               />
               <button 
