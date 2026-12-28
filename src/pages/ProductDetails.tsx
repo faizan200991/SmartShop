@@ -150,8 +150,8 @@ export const ProductDetails = () => {
                 {product.category}
               </span>
               <div className="flex items-center gap-1 text-orange-400">
-                {[...Array(5)].map((_, i) => <Star key={i} size={14} fill={i < 4 ? "currentColor" : "none"} />)}
-                <span className="text-xs font-bold text-slate-400 ml-1">4.9 (2.1k Reviews)</span>
+                {[...Array(5)].map((_, i) => <Star key={i} size={14} fill={i < Math.round(reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0) ? "currentColor" : "none"} />)}
+                <span className="text-xs font-bold text-slate-400 ml-1">{reviews.length ? (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1) : "0.0"} ({reviews.length} Reviews)</span>
               </div>
             </div>
 
@@ -161,8 +161,8 @@ export const ProductDetails = () => {
 
             <div className="flex items-baseline gap-4 mb-8">
                <span className="text-5xl font-black text-brand tracking-tighter">RM{product.price}</span>
-               <span className="text-xl text-slate-300 font-bold line-through tracking-tight font-display">RM{Math.floor(product.price * 1.5)}</span>
-               <span className="bg-red-50 text-red-500 px-3 py-1 rounded-xl text-xs font-black">-50% OFF</span>
+
+               <span className="text-sm font-bold text-slate-500">Demo price</span>
             </div>
           </div>
 

@@ -74,7 +74,7 @@ export const OrderTracking = () => {
                 <div className="p-8">
                   <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8">
                     <div>
-                      <span className="text-xs font-black uppercase tracking-[0.2em] text-slate-300">{t.tracking.orderId}: {order.id.slice(0, 8)}</span>
+                      <span className="text-xs font-black uppercase tracking-[0.2em] text-slate-300">{t.tracking.orderId}: {order.id.toUpperCase()}</span>
                       <p className="text-sm text-slate-400 font-bold mt-1 uppercase italic">
                         {t.tracking.placedOn} {order.createdAt ? format(new Date(order.createdAt), 'PPP p') : 'Recent'}
                       </p>
@@ -114,14 +114,7 @@ export const OrderTracking = () => {
 
                       <div>
                         <h4 className="text-xs font-black uppercase tracking-[0.2em] text-slate-300 mb-4">{t.tracking.paymentStatus}</h4>
-                        <a
-                          href={order.paymentProofUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="bg-slate-900 text-white inline-flex items-center gap-3 px-6 py-3 rounded-2xl font-black text-xs hover:bg-black transition-all shadow-lg shadow-slate-200"
-                        >
-                          {t.tracking.viewReceipt} <ExternalLink size={16} />
-                        </a>
+                        <span className="inline-flex rounded-xl bg-slate-100 px-4 py-3 text-xs font-bold text-slate-600">Simulated order — no payment collected</span>
                       </div>
                     </div>
                   </div>

@@ -181,7 +181,7 @@ export const AdminDashboard = () => {
   };
 
   if (authLoading) return <div className="p-12">Loading demo…</div>;
-  if (!user) {
+  if (!user || !hasAccess) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
         <div className="max-w-md w-full bg-white p-12 rounded-[40px] shadow-xl text-center border border-slate-100">
@@ -189,7 +189,7 @@ export const AdminDashboard = () => {
             <LayoutDashboard size={32} />
           </div>
           <h2 className="text-2xl font-black mb-2">Access Restricted</h2>
-          <p className="text-slate-400 font-bold mb-8">Please log in to your account to access the management dashboard.</p>
+          <p className="text-slate-400 font-bold mb-8">Select the demo seller or administrator role to access the management dashboard.</p>
           <button onClick={() => window.location.href = '/login'} className="w-full bg-brand text-white py-4 rounded-2xl font-black shadow-lg shadow-brand/20 hover:bg-brand/90 transition-all">
             Go to Login
           </button>
@@ -276,7 +276,7 @@ export const AdminDashboard = () => {
             </div>
             <div className="overflow-hidden">
               <p className="text-xs font-black text-slate-900 truncate">{profile?.displayName || user.email}</p>
-              <p className="text-[10px] font-black text-brand uppercase tracking-tighter">{profile?.role || 'User'}</p>
+              <p className="text-[10px] font-black text-brand uppercase tracking-tighter">{isAdmin ? 'Administrator' : isSeller ? 'Seller' : 'Customer'}</p>
             </div>
           </div>
         </div>
@@ -402,7 +402,7 @@ export const AdminDashboard = () => {
                             <span className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest ${
                               u.role === 'seller' ? 'bg-purple-50 text-purple-600' : 'bg-blue-50 text-blue-600'
                             }`}>
-                              {u.role || 'buyer'}
+                              {u.isAdmin ? 'Administrator' : u.role === 'seller' ? 'Seller' : 'Customer'}
                             </span>
                           </td>
                           <td className="px-8 py-5 text-xs text-slate-400 font-bold">
@@ -505,7 +505,7 @@ export const AdminDashboard = () => {
                       </div>
                       <div>
                         <p className="text-sm font-black text-slate-900 uppercase tracking-tighter">Account Tier</p>
-                        <p className="text-xs font-bold text-slate-400">{profile?.role === 'seller' ? 'Elite Merchant' : 'Valued Customer'}</p>
+                        <p className="text-xs font-bold text-slate-400">{isAdmin ? 'Demo Administrator' : 'Demo Merchant'}</p>
                       </div>
                     </div>
 
@@ -551,7 +551,7 @@ export const AdminDashboard = () => {
                     {orders.map(order => (
                       <tr key={order.id} className="hover:bg-slate-50/50 transition-colors">
                         <td className="px-8 py-6">
-                          <p className="font-black text-slate-900 text-sm mb-0.5">#{order.id.slice(-6).toUpperCase()}</p>
+                          <p className="font-black text-slate-900 text-sm mb-0.5">#{order.id.toUpperCase()}</p>
                           <p className="text-xs font-bold text-slate-400">{order.customerName}</p>
                         </td>
                         <td className="px-8 py-6">
@@ -577,7 +577,7 @@ export const AdminDashboard = () => {
                         </td>
                         <td className="px-8 py-6">
                           <p className="font-black text-slate-900">RM{order.totalAmount}</p>
-                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">USD</p>
+                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">MYR</p>
                         </td>
                         <td className="px-8 py-6">
                           <button
@@ -657,7 +657,7 @@ export const AdminDashboard = () => {
                       <input required className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={newProduct.name} onChange={e => setNewProduct({...newProduct, name: e.target.value})} />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Price (USD)</label>
+                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Price (MYR)</label>
                       <input required type="number" className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={newProduct.price} onChange={e => setNewProduct({...newProduct, price: e.target.value})} />
                     </div>
                     <div className="space-y-2">

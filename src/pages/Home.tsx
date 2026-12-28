@@ -336,10 +336,10 @@ export const Home = () => {
 
                     <div className="flex justify-between items-end">
                       <div className="flex flex-col">
-                        <span className="text-[10px] font-bold text-slate-400 line-through">RM{Math.floor(product.price * 1.5)}</span>
+
                         <span className="text-base font-black text-brand tracking-tighter">RM{product.price}</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-medium">1.2k+ {t.home.sold}</span>
+                      <span className="text-[10px] text-slate-400 font-medium">{product.stock ?? 0} in stock</span>
                     </div>
                   </div>
                 </div>

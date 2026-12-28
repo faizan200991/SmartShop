@@ -47,7 +47,7 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-10">
             <Link to="/" className="text-gray-600 hover:text-brand font-semibold transition-colors">{t.nav.home}</Link>
             {user && <Link to="/orders" className="text-gray-600 hover:text-brand font-semibold transition-colors">{t.nav.orders}</Link>}
-            {user && (
+            {user && (isAdmin || isSeller) && (
               <Link to="/admin" className="bg-slate-100 text-slate-800 px-4 py-2 rounded-xl font-bold flex items-center gap-2 hover:bg-slate-200 transition-all">
                 <LayoutDashboard size={18} />
                 {isAdmin ? t.nav.dashboard : isSeller ? 'Seller Center' : 'Dashboard'}
@@ -155,7 +155,7 @@ const Navbar = () => {
                   {t.nav.orders}
                 </Link>
               )}
-              {user && (
+              {user && (isAdmin || isSeller) && (
                 <Link to="/admin" onClick={() => setIsOpen(false)} className="block px-4 py-3 text-lg font-bold text-brand hover:bg-brand-light rounded-2xl">
                   {isAdmin ? t.nav.dashboard : isSeller ? 'Seller Center' : 'Dashboard'}
                 </Link>
