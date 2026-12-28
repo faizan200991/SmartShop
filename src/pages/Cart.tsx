@@ -48,7 +48,7 @@ export const Cart = () => {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
+                    (e.target as HTMLImageElement).src = "/demo/product-fallback.svg";
                   }}
                 />
               </div>

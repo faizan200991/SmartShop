@@ -563,7 +563,7 @@ export const AdminDashboard = () => {
                                   alt=""
                                   className="h-full w-full object-cover"
                                   onError={(e) => {
-                                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
+                                    (e.target as HTMLImageElement).src = "/demo/product-fallback.svg";
                                   }}
                                 />
                               </div>
@@ -744,7 +744,7 @@ export const AdminDashboard = () => {
                                 alt=""
                                 className="w-full h-full object-cover"
                                 onError={(e) => {
-                                  (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
+                                  (e.target as HTMLImageElement).src = "/demo/product-fallback.svg";
                                 }}
                               />
                             </div>
@@ -934,7 +934,7 @@ export const AdminDashboard = () => {
                             alt=""
                             className="w-full h-full object-cover"
                             onError={(e) => {
-                              (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
+                              (e.target as HTMLImageElement).src = "/demo/product-fallback.svg";
                             }}
                           />
                         </div>

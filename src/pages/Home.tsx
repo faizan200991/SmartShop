@@ -60,28 +60,28 @@ export const Home = () => {
     {
       id: 1,
       title: "Elevate Your Gaming Setup",
-      subtitle: "Discover next-gen tech with exclusive SmartShop flash deals.",
+      subtitle: "Explore fictional tech products in the demo catalogue.",
       image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=1000",
       accent: "bg-orange-500"
     },
     {
       id: 2,
       title: "The Future of Wearables",
-      subtitle: "Premium smart watches and wireless audio for the modern move.",
+      subtitle: "Explore simulated product listings and shopping workflows.",
       image: "https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&fit=crop&q=80&w=1000",
       accent: "bg-blue-600"
     },
     {
       id: 3,
       title: "Curated Style, Unmatched Comfort",
-      subtitle: "Shop our new autumn collection featuring premium organic materials.",
+      subtitle: "Browse fictional fashion items and try the wishlist.",
       image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1000",
       accent: "bg-emerald-600"
     },
     {
       id: 4,
       title: "Reimagine Your Living Space",
-      subtitle: "Artisan furniture and smart home decor for the perfect sanctuary.",
+      subtitle: "Explore home and lifestyle demo products.",
       image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=1000",
       accent: "bg-purple-600"
     }
@@ -135,7 +135,7 @@ export const Home = () => {
             >
               <div className={`inline-flex items-center gap-2 ${HERO_SLIDES[currentSlide].accent} px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-6`}>
                 <Zap size={14} className="fill-white" />
-                <span>SmartShop Exclusive</span>
+                <span>SmartShop Demo</span>
               </div>
               <h1 className="text-5xl md:text-7xl font-black font-display tracking-tight mb-6 leading-tight">
                 {HERO_SLIDES[currentSlide].title}
@@ -286,10 +286,10 @@ export const Home = () => {
                   {/* Status Badges */}
                   <div className="absolute top-2 left-2 flex flex-col gap-1.5">
                     <span className="bg-brand text-white px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-tight shadow-md">
-                      {t.home.mall}
+                      Demo
                     </span>
                     <span className="bg-accent text-brand-dark px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-tight shadow-md">
-                      {t.home.offer}
+                      Fictional
                     </span>
                   </div>
 
@@ -331,7 +331,7 @@ export const Home = () => {
                       <div className="bg-emerald-50 text-emerald-600 p-0.5 rounded border border-emerald-100">
                         <Truck size={10} />
                       </div>
-                      <span className="text-[10px] font-bold text-emerald-600">{t.home.freeShipping}</span>
+                      <span className="text-[10px] font-bold text-emerald-600">Simulated order</span>
                     </div>
 
                     <div className="flex justify-between items-end">
