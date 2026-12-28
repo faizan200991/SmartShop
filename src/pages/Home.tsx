@@ -140,7 +140,7 @@ export const Home = () => {
               <h1 className="text-5xl md:text-7xl font-black font-display tracking-tight mb-6 leading-tight">
                 {HERO_SLIDES[currentSlide].title}
               </h1>
-              <p className="text-white/70 text-lg md:text-xl font-medium mb-10 leading-relaxed">
+              <p className="text-white text-lg md:text-xl font-medium mb-10 leading-relaxed">
                 {HERO_SLIDES[currentSlide].subtitle}
               </p>
               <div className="flex flex-wrap gap-4">
@@ -179,6 +179,7 @@ export const Home = () => {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={20} />
             <input
               type="text"
+              aria-label={t.home.searchPlaceholder}
               placeholder={t.home.searchPlaceholder}
               className="w-full pl-12 pr-4 py-3.5 bg-slate-50 rounded-2xl focus:ring-2 focus:ring-brand focus:bg-white transition-all outline-none font-medium border-transparent"
               value={search}
@@ -235,8 +236,9 @@ export const Home = () => {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-black uppercase tracking-widest text-slate-400 mb-4">Julat Harga: SEHINGGA RM{priceRange[1]}</label>
+                <label htmlFor="price-range" className="block text-xs font-black uppercase tracking-widest text-slate-400 mb-4">Julat Harga: SEHINGGA RM{priceRange[1]}</label>
                 <input
+                  id="price-range"
                   type="range"
                   min="0"
                   max="2000"
@@ -288,7 +290,7 @@ export const Home = () => {
                     <span className="bg-brand text-white px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-tight shadow-md">
                       Demo
                     </span>
-                    <span className="bg-accent text-brand-dark px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-tight shadow-md">
+                    <span className="bg-accent text-white px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-tight shadow-md">
                       Fictional
                     </span>
                   </div>
@@ -328,10 +330,10 @@ export const Home = () => {
 
                   <div className="mt-2">
                     <div className="flex items-center gap-1.5 mb-1.5">
-                      <div className="bg-emerald-50 text-emerald-600 p-0.5 rounded border border-emerald-100">
+                      <div className="bg-emerald-50 text-emerald-800 p-0.5 rounded border border-emerald-100">
                         <Truck size={10} />
                       </div>
-                      <span className="text-[10px] font-bold text-emerald-600">Simulated order</span>
+                      <span className="text-[10px] font-bold text-emerald-800">Simulated order</span>
                     </div>
 
                     <div className="flex justify-between items-end">

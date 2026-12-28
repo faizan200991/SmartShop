@@ -132,7 +132,7 @@ export const ProductDetails = () => {
              <div className="bg-brand text-white px-4 py-2 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg">
                 MALAYSIA SELLER
              </div>
-             <div className="bg-accent text-brand-dark px-4 py-2 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg">
+             <div className="bg-accent text-white px-4 py-2 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg">
                 FREE SHIPPING
              </div>
           </div>
@@ -250,8 +250,10 @@ export const ProductDetails = () => {
                     <button
                       key={star}
                       type="button"
+                      aria-label={`Rate ${star} out of 5 stars`}
+                      aria-pressed={star === newReview.rating}
                       onClick={() => setNewReview({ ...newReview, rating: star })}
-                      className={`hover:scale-120 transition-transform ${star <= newReview.rating ? 'text-orange-400' : 'text-slate-200'}`}
+                      className={`hover:scale-120 transition-transform ${star <= newReview.rating ? 'text-orange-600' : 'text-slate-200'}`}
                     >
                       <Star size={20} fill={star <= newReview.rating ? "currentColor" : "none"} />
                     </button>
@@ -261,6 +263,7 @@ export const ProductDetails = () => {
             </div>
             <div className="relative">
               <textarea
+                aria-label={t.reviews.placeholder}
                 value={newReview.comment}
                 onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
                 placeholder={t.reviews.placeholder}
@@ -268,6 +271,7 @@ export const ProductDetails = () => {
               />
               <button
                 type="submit"
+                aria-label={t.reviews.addReview}
                 disabled={submitting}
                 className="absolute bottom-4 right-4 w-12 h-12 bg-brand text-white rounded-2xl flex items-center justify-center shadow-lg shadow-brand/20 hover:bg-brand-dark transition-all disabled:bg-slate-200"
               >

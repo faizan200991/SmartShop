@@ -107,7 +107,7 @@ export const Cart = () => {
               </div>
               <div className="flex justify-between text-slate-500 font-bold italic">
                 <span className="flex items-center gap-2"><Truck size={18} className="text-emerald-500" /> {t.cart.shipping}</span>
-                <span className="text-emerald-600 font-black">{t.cart.free}</span>
+                <span className="text-emerald-700 font-black">{t.cart.free}</span>
               </div>
               <div className="p-4 bg-brand-light rounded-2xl border border-brand/10 flex justify-between items-center">
                  <span className="text-brand font-black text-sm">Baucar SmartShop</span>
