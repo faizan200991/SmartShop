@@ -186,7 +186,7 @@ const Navbar = () => {
                       signOut(auth);
                       setIsOpen(false);
                     }}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-4 text-red-500 font-bold hover:bg-red-50 rounded-2xl transition-colors"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-4 text-red-700 font-bold hover:bg-red-50 rounded-2xl transition-colors"
                   >
                     <LogOut size={20} /> {t.nav.logout}
                   </button>

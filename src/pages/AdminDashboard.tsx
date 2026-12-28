@@ -298,7 +298,7 @@ export const AdminDashboard = () => {
           <div className="flex items-center gap-3 w-full md:w-auto">
             <div className="relative flex-1 md:w-64">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-              <input type="text" placeholder="Search entries..." className="w-full bg-slate-50 border-none rounded-xl pl-12 pr-4 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand" />
+              <input type="text" aria-label="Search entries" placeholder="Search entries..." className="w-full bg-slate-50 border-none rounded-xl pl-12 pr-4 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand" />
             </div>
           </div>
         </header>
@@ -312,7 +312,7 @@ export const AdminDashboard = () => {
                   <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center">
                     <BarChart3 size={24} />
                   </div>
-                  <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">Demo</span>
+                  <span className="text-[10px] font-black text-emerald-800 bg-emerald-50 px-2 py-1 rounded-full">Demo</span>
                 </div>
                 <p className="text-sm font-bold text-slate-400">Total Revenue</p>
                 <h3 className="text-2xl font-black text-slate-900">RM{totalRevenue.toLocaleString()}</h3>
@@ -409,7 +409,7 @@ export const AdminDashboard = () => {
                             {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'Recent'}
                           </td>
                           <td className="px-8 py-5 text-right">
-                            <span className="px-2 py-1 bg-emerald-50 text-emerald-600 text-[9px] font-black uppercase tracking-widest rounded-md">Demo account</span>
+                            <span className="px-2 py-1 bg-emerald-50 text-emerald-800 text-[9px] font-black uppercase tracking-widest rounded-md">Demo account</span>
                           </td>
                         </tr>
                       ))}
@@ -457,8 +457,9 @@ export const AdminDashboard = () => {
                         <form onSubmit={handleUpdateProfile} className="space-y-6">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
-                              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Full Name</label>
+                              <label htmlFor="profile-name" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Full Name</label>
                               <input
+                                id="profile-name"
                                 required
                                 className="w-full p-4 rounded-2xl bg-slate-50 border-transparent border focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/5 outline-none transition-all font-bold text-slate-900"
                                 value={profileData.displayName}
@@ -466,8 +467,9 @@ export const AdminDashboard = () => {
                               />
                             </div>
                             <div className="space-y-2">
-                              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Email Address (Read-only)</label>
+                              <label htmlFor="profile-email" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Email Address (Read-only)</label>
                               <input
+                                id="profile-email"
                                 disabled
                                 className="w-full p-4 rounded-2xl bg-slate-100 border-transparent border outline-none font-bold text-slate-400 cursor-not-allowed"
                                 value={user.email || ''}
@@ -476,8 +478,9 @@ export const AdminDashboard = () => {
                           </div>
 
                           <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Avatar URL</label>
+                            <label htmlFor="profile-avatar" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Avatar URL</label>
                             <input
+                              id="profile-avatar"
                               className="w-full p-4 rounded-2xl bg-slate-50 border-transparent border focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/5 outline-none transition-all font-bold text-slate-900 placeholder:text-slate-300"
                               placeholder="https://..."
                               value={profileData.avatarUrl}
@@ -509,7 +512,7 @@ export const AdminDashboard = () => {
                       </div>
                     </div>
 
-                    <button onClick={() => void signOut(auth).then(() => { window.location.href = '/login'; })} className="flex items-center gap-2 text-red-500 font-black text-xs uppercase tracking-widest hover:bg-red-50 px-6 py-3 rounded-xl transition-all">
+                    <button onClick={() => void signOut(auth).then(() => { window.location.href = '/login'; })} className="flex items-center gap-2 text-red-700 font-black text-xs uppercase tracking-widest hover:bg-red-50 px-6 py-3 rounded-xl transition-all">
                       <LogOut size={16} /> Sign Out
                     </button>
                   </div>
@@ -600,6 +603,7 @@ export const AdminDashboard = () => {
                         {(isAdmin || isSeller) && (
                           <td className="px-8 py-6">
                             <select
+                              aria-label={`Update status for order ${order.id}`}
                               className="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs font-black text-slate-600 outline-none focus:ring-2 focus:ring-brand appearance-none hover:bg-white transition-all cursor-pointer"
                               value={order.status}
                               onChange={(e) => updateOrderStatus(order.id, e.target.value as OrderStatus)}
@@ -646,23 +650,23 @@ export const AdminDashboard = () => {
               {isAddingProduct && (
                 <div className="p-8 bg-brand/5 border-b border-brand/10 animate-in fade-in slide-in-from-top-4 duration-300">
                   <form onSubmit={handleAddProduct} className="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
-                    <button type="button" onClick={() => setIsAddingProduct(false)} className="absolute -top-2 -right-2 p-2 text-slate-400 hover:text-black bg-white rounded-full shadow-sm border border-slate-100">
+                    <button type="button" aria-label="Cancel new listing" onClick={() => setIsAddingProduct(false)} className="absolute -top-2 -right-2 p-2 text-slate-400 hover:text-black bg-white rounded-full shadow-sm border border-slate-100">
                       <X size={20} />
                     </button>
                     <div className="md:col-span-4">
                       <h3 className="text-lg font-black text-slate-900">Enter Listing Details</h3>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Product Name</label>
-                      <input required className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={newProduct.name} onChange={e => setNewProduct({...newProduct, name: e.target.value})} />
+                      <label htmlFor="new-product-name" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Product Name</label>
+                      <input id="new-product-name" required className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={newProduct.name} onChange={e => setNewProduct({...newProduct, name: e.target.value})} />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Price (MYR)</label>
-                      <input required type="number" className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={newProduct.price} onChange={e => setNewProduct({...newProduct, price: e.target.value})} />
+                      <label htmlFor="new-product-price" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Price (MYR)</label>
+                      <input id="new-product-price" required type="number" className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={newProduct.price} onChange={e => setNewProduct({...newProduct, price: e.target.value})} />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Category</label>
-                      <select className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand shadow-none appearance-none font-bold text-sm" value={newProduct.category} onChange={e => setNewProduct({...newProduct, category: e.target.value})}>
+                      <label htmlFor="new-product-category" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Category</label>
+                      <select id="new-product-category" className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand shadow-none appearance-none font-bold text-sm" value={newProduct.category} onChange={e => setNewProduct({...newProduct, category: e.target.value})}>
                         <option>Tech</option>
                         <option>Fashion</option>
                         <option>Home</option>
@@ -670,8 +674,8 @@ export const AdminDashboard = () => {
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Image URL</label>
-                      <input required className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={newProduct.imageUrl} onChange={e => setNewProduct({...newProduct, imageUrl: e.target.value})} />
+                      <label htmlFor="new-product-image" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Image URL</label>
+                      <input id="new-product-image" required className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={newProduct.imageUrl} onChange={e => setNewProduct({...newProduct, imageUrl: e.target.value})} />
                     </div>
                     <div className="md:col-span-4 flex justify-end">
                       <button type="submit" className="bg-brand text-white px-8 py-3 rounded-xl font-black text-sm hover:bg-brand/90 transition-all shadow-lg shadow-brand/20">
@@ -685,23 +689,23 @@ export const AdminDashboard = () => {
               {editingProduct && (
                 <div className="p-8 bg-slate-50 border-b border-slate-200 animate-in fade-in slide-in-from-top-4 duration-300">
                   <form onSubmit={handleUpdateProduct} className="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
-                    <button type="button" onClick={() => setEditingProduct(null)} className="absolute -top-2 -right-2 p-2 text-slate-400 hover:text-black bg-white rounded-full shadow-sm border border-slate-100">
+                    <button type="button" aria-label="Cancel product changes" onClick={() => setEditingProduct(null)} className="absolute -top-2 -right-2 p-2 text-slate-400 hover:text-black bg-white rounded-full shadow-sm border border-slate-100">
                       <X size={20} />
                     </button>
                     <div className="md:col-span-4">
                       <h3 className="text-lg font-black text-slate-900">Modify Listing</h3>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Name</label>
-                      <input required className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={editingProduct.name} onChange={e => setEditingProduct({...editingProduct, name: e.target.value})} />
+                      <label htmlFor="edit-product-name" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Name</label>
+                      <input id="edit-product-name" required className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={editingProduct.name} onChange={e => setEditingProduct({...editingProduct, name: e.target.value})} />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Price</label>
-                      <input required type="number" className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={editingProduct.price} onChange={e => setEditingProduct({...editingProduct, price: parseFloat(e.target.value)})} />
+                      <label htmlFor="edit-product-price" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Price</label>
+                      <input id="edit-product-price" required type="number" className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={editingProduct.price} onChange={e => setEditingProduct({...editingProduct, price: parseFloat(e.target.value)})} />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Category</label>
-                      <select className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand shadow-none appearance-none font-bold text-sm" value={editingProduct.category} onChange={e => setEditingProduct({...editingProduct, category: e.target.value})}>
+                      <label htmlFor="edit-product-category" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Category</label>
+                      <select id="edit-product-category" className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand shadow-none appearance-none font-bold text-sm" value={editingProduct.category} onChange={e => setEditingProduct({...editingProduct, category: e.target.value})}>
                         <option>Tech</option>
                         <option>Fashion</option>
                         <option>Home</option>
@@ -709,8 +713,8 @@ export const AdminDashboard = () => {
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Image URL</label>
-                      <input required className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={editingProduct.imageUrl} onChange={e => setEditingProduct({...editingProduct, imageUrl: e.target.value})} />
+                      <label htmlFor="edit-product-image" className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Image URL</label>
+                      <input id="edit-product-image" required className="w-full p-3 rounded-xl bg-white border-slate-200 border outline-none focus:ring-2 focus:ring-brand font-medium text-sm" value={editingProduct.imageUrl} onChange={e => setEditingProduct({...editingProduct, imageUrl: e.target.value})} />
                     </div>
                     <div className="md:col-span-4 flex justify-end">
                       <button type="submit" className="bg-slate-900 text-white px-8 py-3 rounded-xl font-black text-sm hover:bg-black transition-all">

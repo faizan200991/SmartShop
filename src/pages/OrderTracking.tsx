@@ -14,10 +14,10 @@ const STATUS_ICONS: Record<string, any> = {
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  'Pending': 'text-amber-500 bg-amber-50',
-  'Confirmed': 'text-blue-500 bg-blue-50',
-  'Shipped': 'text-purple-500 bg-purple-50',
-  'Delivered': 'text-green-500 bg-green-50'
+  'Pending': 'text-amber-700 bg-amber-50',
+  'Confirmed': 'text-blue-700 bg-blue-50',
+  'Shipped': 'text-purple-700 bg-purple-50',
+  'Delivered': 'text-green-700 bg-green-50'
 };
 
 export const OrderTracking = () => {

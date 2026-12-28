@@ -5,10 +5,19 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", sans-serif;
   
-  --color-brand: #ff4d2d;
+  --color-brand: #c93419;
   --color-brand-light: #fff5f2;
-  --color-brand-dark: #e63e1d;
-  --color-accent: #ffb800;
+  --color-brand-dark: #b83218;
+  --color-accent: #8a6200;
+}
+
+.text-slate-400,
+.text-slate-300 {
+  color: #475569;
+}
+
+.bg-slate-900 .text-slate-300 {
+  color: #cbd5e1;
 }
 
 @layer base {
