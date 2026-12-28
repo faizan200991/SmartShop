@@ -9,6 +9,8 @@
 
 SmartShop is a learning project for exploring e-commerce workflows, seller operations and enterprise resource planning (ERP) through a single React application. It includes a standalone, browser-local demonstration with fictional data. No cloud account, real payment or API key is required.
 
+## Application Screenshots
+
 ## Features
 
 | Customer storefront | Seller Center | Nexus ERP |
@@ -90,7 +92,6 @@ This project is not a commercial store. All orders and payments are simulated, a
 
 [Zikrullah Faizan](https://github.com/faizan200991)
 
-## Application Screenshots
 
 Screenshots of the educational marketplace using fictional demo data.
 
