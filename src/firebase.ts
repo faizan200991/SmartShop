@@ -1,11 +1,10 @@
 import { initializeApp } from 'firebase/app';
 import { 
-  getFirestore,
   initializeFirestore,
+  connectFirestoreEmulator,
   collection, 
   doc, 
   getDoc,
-  getDocFromServer,
   onSnapshot,
   getDocs,
   setDoc,
@@ -20,7 +19,8 @@ import {
   writeBatch
 } from 'firebase/firestore';
 import { 
-  getAuth, 
+  getAuth,
+  connectAuthEmulator,
   signInWithPopup, 
   GoogleAuthProvider, 
   onAuthStateChanged,
@@ -29,22 +29,31 @@ import {
   createUserWithEmailAndPassword
 } from 'firebase/auth';
 import { 
-  getStorage, 
+  getStorage,
+  connectStorageEmulator,
   ref, 
   uploadBytes, 
   getDownloadURL 
 } from 'firebase/storage';
-import firebaseConfig from '../firebase-applet-config.json';
+// Development-only configuration. Never use the original cloud project here.
+// The demo project has no live Firebase resources.
+if (typeof window !== 'undefined' && !['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)) {
+  throw new Error('SmartShop is currently restricted to local development.');
+}
+const app = initializeApp({
+  projectId: 'demo-smartshop',
+  apiKey: 'demo-api-key',
+  appId: '1:123456789:web:0000000000000000000000',
+  authDomain: 'demo-smartshop.firebaseapp.com',
+  storageBucket: 'demo-smartshop.appspot.com',
+});
 
-const app = initializeApp(firebaseConfig);
-
-// Initialize Firestore with long-polling enabled to avoid connectivity issues in some environments
-export const db = initializeFirestore(app, {
-  experimentalForceLongPolling: true,
-}, firebaseConfig.firestoreDatabaseId);
-
+export const db = initializeFirestore(app, { experimentalForceLongPolling: true });
+connectFirestoreEmulator(db, '127.0.0.1', 8080);
 export const auth = getAuth(app);
+connectAuthEmulator(auth, 'http://127.0.0.1:9099');
 export const storage = getStorage(app);
+connectStorageEmulator(storage, '127.0.0.1', 9199);
 export const googleProvider = new GoogleAuthProvider();
 
 export enum OperationType {
@@ -56,47 +65,12 @@ export enum OperationType {
   WRITE = 'write',
 }
 
-interface FirestoreErrorInfo {
-  error: string;
-  operationType: OperationType;
-  path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-  }
+export function handleFirestoreError(error: unknown, operationType: OperationType, _path: string | null): never {
+  // Do not include account identifiers, email addresses or document paths in logs.
+  console.error('Firestore operation failed:', operationType);
+  if (error instanceof Error) throw error;
+  throw new Error('Firestore operation failed');
 }
-
-export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
-  const errInfo: FirestoreErrorInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-    },
-    operationType,
-    path
-  }
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
-}
-
-async function testConnection() {
-  try {
-    // Attempting a fetch to confirm connectivity
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    if(message.includes('the client is offline') || message.includes('Backend didn\'t respond') || message.includes('unavailable')) {
-      console.warn("Firestore connectivity warning. This is common in certain network environments or during project initialization. The client will retry automatically.");
-      console.error("Firestore connectivity error details:", message);
-    }
-  }
-}
-setTimeout(testConnection, 2000); // Delayed check
 
 export { 
   collection, 
