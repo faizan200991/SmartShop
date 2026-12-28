@@ -11,13 +11,15 @@
   --color-accent: #8a6200;
 }
 
-.text-slate-400,
-.text-slate-300 {
-  color: #475569;
-}
+@layer utilities {
+  .text-slate-400,
+  .text-slate-300 {
+    color: #475569;
+  }
 
-.bg-slate-900 .text-slate-300 {
-  color: #cbd5e1;
+  .bg-slate-900 .text-slate-300 {
+    color: #cbd5e1;
+  }
 }
 
 @layer base {

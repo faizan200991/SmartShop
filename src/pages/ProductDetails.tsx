@@ -132,7 +132,7 @@ export const ProductDetails = () => {
              <div className="bg-brand text-white px-4 py-2 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg">
                 MALAYSIA SELLER
              </div>
-             <div className="bg-accent text-brand-dark px-4 py-2 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg">
+             <div className="bg-accent text-white px-4 py-2 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg">
                 FREE SHIPPING
              </div>
           </div>

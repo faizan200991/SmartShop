@@ -18,14 +18,20 @@ const contrast = (foreground, background) => {
   return (values[0] + 0.05) / (values[1] + 0.05);
 };
 
-test('brand and muted text colors meet 4.5:1 contrast on light backgrounds', () => {
+test('brand, accent badge, and muted text colors meet 4.5:1 contrast', () => {
+  const accent = css.match(/--color-accent: (#[a-f\d]{6})/)?.[1];
   for (const token of ['brand', 'brand-dark', 'accent']) {
     const color = css.match(new RegExp(`--color-${token}: (#[a-f\\d]{6})`))?.[1];
     assert.ok(color, `missing --color-${token}`);
     assert.ok(contrast(color, '#ffffff') >= 4.5, `${token} contrast on white`);
   }
 
-  assert.match(css, /\.text-slate-400,\s*\.text-slate-300\s*\{\s*color: #475569;/);
+  assert.ok(accent);
+  assert.match(home, /bg-accent text-white/);
+  assert.match(productDetails, /bg-accent text-white/);
+  assert.ok(contrast('#ffffff', accent) >= 4.5, 'accent badge contrast');
+
+  assert.match(css, /@layer utilities\s*\{\s*\.text-slate-400,\s*\.text-slate-300\s*\{\s*color: #475569;/);
   assert.ok(contrast('#475569', '#ffffff') >= 4.5);
   assert.ok(contrast('#475569', '#f8fafc') >= 4.5);
   assert.ok(contrast('#cbd5e1', '#0f172a') >= 4.5);

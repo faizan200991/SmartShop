@@ -290,7 +290,7 @@ export const Home = () => {
                     <span className="bg-brand text-white px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-tight shadow-md">
                       Demo
                     </span>
-                    <span className="bg-accent text-brand-dark px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-tight shadow-md">
+                    <span className="bg-accent text-white px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-tight shadow-md">
                       Fictional
                     </span>
                   </div>
