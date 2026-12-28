@@ -49,11 +49,11 @@ const app = initializeApp({
 });
 
 export const db = initializeFirestore(app, { experimentalForceLongPolling: true });
-connectFirestoreEmulator(db, '127.0.0.1', 8080);
+connectFirestoreEmulator(db, '127.0.0.1', 18080);
 export const auth = getAuth(app);
-connectAuthEmulator(auth, 'http://127.0.0.1:9099');
+connectAuthEmulator(auth, 'http://127.0.0.1:19099');
 export const storage = getStorage(app);
-connectStorageEmulator(storage, '127.0.0.1', 9199);
+connectStorageEmulator(storage, '127.0.0.1', 19199);
 export const googleProvider = new GoogleAuthProvider();
 
 export enum OperationType {
