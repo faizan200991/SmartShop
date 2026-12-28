@@ -12,12 +12,12 @@ const WishlistContext = createContext<WishlistContextType | undefined>(undefined
 
 export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [favorites, setFavorites] = useState<Product[]>(() => {
-    const saved = localStorage.getItem('smartshop_wishlist');
+    const saved = localStorage.getItem('smartshop_demo_wishlist_v1');
     return saved ? JSON.parse(saved) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem('smartshop_wishlist', JSON.stringify(favorites));
+    localStorage.setItem('smartshop_demo_wishlist_v1', JSON.stringify(favorites));
   }, [favorites]);
 
   const toggleWishlist = (product: Product) => {

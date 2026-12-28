@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { db, doc, getDoc, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy } from '../firebase';
+import { db, doc, getDoc, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy } from '../demoBackend';
 import { Product, Review } from '../types';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
@@ -45,7 +45,7 @@ export const ProductDetails = () => {
     if (!id) return;
     const reviewsRef = collection(db, 'products', id, 'reviews');
     const q = query(reviewsRef, orderBy('createdAt', 'desc'));
-    
+
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const reviewData = snapshot.docs.map(doc => ({
         id: doc.id,
@@ -102,7 +102,7 @@ export const ProductDetails = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-      <button 
+      <button
         onClick={() => navigate(-1)}
         className="flex items-center gap-2 text-slate-400 hover:text-brand font-black mb-12 transition-colors uppercase tracking-widest text-xs"
       >
@@ -111,22 +111,22 @@ export const ProductDetails = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
         {/* Image Section */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           className="relative"
         >
           <div className="aspect-square bg-slate-50 rounded-[48px] overflow-hidden border border-slate-100 shadow-2xl shadow-slate-200/50">
-            <img 
-              src={product.imageUrl} 
-              alt={product.name} 
+            <img
+              src={product.imageUrl}
+              alt={product.name}
               className="w-full h-full object-cover"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
               }}
             />
           </div>
-          
+
           {/* Badges */}
           <div className="absolute top-6 left-6 flex flex-col gap-3">
              <div className="bg-brand text-white px-4 py-2 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg">
@@ -139,7 +139,7 @@ export const ProductDetails = () => {
         </motion.div>
 
         {/* Info Section */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           className="flex flex-col"
@@ -154,11 +154,11 @@ export const ProductDetails = () => {
                 <span className="text-xs font-bold text-slate-400 ml-1">4.9 (2.1k Reviews)</span>
               </div>
             </div>
-            
+
             <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 font-display leading-tight uppercase">
               {product.name}
             </h1>
-            
+
             <div className="flex items-baseline gap-4 mb-8">
                <span className="text-5xl font-black text-brand tracking-tighter">RM{product.price}</span>
                <span className="text-xl text-slate-300 font-bold line-through tracking-tight font-display">RM{Math.floor(product.price * 1.5)}</span>
@@ -197,7 +197,7 @@ export const ProductDetails = () => {
           </div>
 
           <div className="mt-auto flex flex-col sm:flex-row gap-4">
-            <button 
+            <button
               onClick={() => {
                 addToCart(product);
                 toast.success(`Added to cart: ${product.name}`, {
@@ -211,11 +211,11 @@ export const ProductDetails = () => {
             >
               <ShoppingCart size={24} /> {t.product.addToCart}
             </button>
-            <button 
+            <button
               onClick={() => toggleWishlist(product)}
               className={`px-8 py-6 rounded-[32px] border-2 transition-all flex items-center justify-center shadow-lg active:scale-95 ${
-                isInWishlist(product.id) 
-                ? "border-brand bg-brand/5 text-brand" 
+                isInWishlist(product.id)
+                ? "border-brand bg-brand/5 text-brand"
                 : "border-slate-100 text-slate-300 hover:border-brand/30 hover:text-brand"
               }`}
             >
@@ -278,7 +278,7 @@ export const ProductDetails = () => {
         ) : (
           <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-100 text-center mb-16">
             <p className="font-bold text-slate-400 mb-4">{t.reviews.mustLogin}</p>
-            <button 
+            <button
               onClick={() => navigate('/login')}
               className="bg-brand text-white px-8 py-3 rounded-2xl font-black shadow-lg shadow-brand/20"
             >
@@ -293,10 +293,10 @@ export const ProductDetails = () => {
             <p className="text-slate-400 font-bold text-center py-12 italic">{t.reviews.noReviews}</p>
           ) : (
             reviews.map((review) => (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                key={review.id} 
+                key={review.id}
                 className="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm"
               >
                 <div className="flex justify-between items-start mb-4">
@@ -314,7 +314,7 @@ export const ProductDetails = () => {
                     </div>
                   </div>
                   <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">
-                    {review.createdAt?.toDate ? review.createdAt.toDate().toLocaleDateString() : 'Just now'}
+                    {review.createdAt ? new Date(review.createdAt).toLocaleDateString() : 'Just now'}
                   </span>
                 </div>
                 <p className="text-slate-600 font-medium leading-relaxed italic border-l-4 border-brand/20 pl-6 py-2">

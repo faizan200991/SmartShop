@@ -15,19 +15,19 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [items, setItems] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem('smartshop_cart');
+    const saved = localStorage.getItem('smartshop_demo_cart_v1');
     return saved ? JSON.parse(saved) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem('smartshop_cart', JSON.stringify(items));
+    localStorage.setItem('smartshop_demo_cart_v1', JSON.stringify(items));
   }, [items]);
 
   const addToCart = (product: Product) => {
     setItems(current => {
       const existing = current.find(item => item.id === product.id);
       if (existing) {
-        return current.map(item => 
+        return current.map(item =>
           item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
@@ -44,7 +44,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       removeFromCart(productId);
       return;
     }
-    setItems(current => 
+    setItems(current =>
       current.map(item => item.id === productId ? { ...item, quantity } : item)
     );
   };

@@ -1,7 +1,0 @@
-rules_version = '2';
-service firebase.storage {
-  match /b/{bucket}/o {
-    // Receipt upload stays disabled until scoped access rules and tests exist.
-    match /{object=**} { allow read, write: if false; }
-  }
-}

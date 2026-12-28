@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { db, collection, onSnapshot, query, orderBy, where, handleFirestoreError, OperationType, updateDoc, doc, addDoc, serverTimestamp, deleteDoc, setDoc } from '../firebase';
+import { auth, signOut, db, collection, onSnapshot, query, orderBy, where, handleFirestoreError, OperationType, updateDoc, doc, addDoc, serverTimestamp, deleteDoc, placeholderImage } from '../demoBackend';
 import { Product, Order, OrderStatus, UserProfile } from '../types';
 import { Package, ShoppingBag, Plus, Trash2, Eye, Check, X, Loader2, Database, LayoutDashboard, BarChart3, Users, Settings, LogOut, ChevronRight, Search, Filter, User as UserIcon, Camera } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -43,22 +43,23 @@ export const AdminDashboard = () => {
   const totalRevenue = orders
     .filter(o => o.status !== 'Pending')
     .reduce((sum, o) => sum + o.totalAmount, 0);
-  
+
   const pendingOrders = orders.filter(o => o.status === 'Pending').length;
   const totalProducts = products.length;
-  const activeOrders = orders.filter(o => o.status !== 'Delivered').length;
+  const activeOrders = orders.filter(o => o.status === 'Shipped').length;
 
   useEffect(() => {
     if (authLoading || !user?.uid) return;
 
     // Build queries inside useEffect to ensure user.uid is defined
-    const productsQuery = isAdmin 
+    setProducts([]); setOrders([]); setUsers([]); setActiveTab("orders");
+    const productsQuery = isAdmin
       ? query(collection(db, 'products'), orderBy('createdAt', 'desc'))
-      : isSeller 
+      : isSeller
         ? query(collection(db, 'products'), where('sellerId', '==', user.uid), orderBy('createdAt', 'desc'))
         : null;
 
-    const ordersQuery = isAdmin 
+    const ordersQuery = isAdmin
       ? query(collection(db, 'orders'), orderBy('createdAt', 'desc'))
       : isSeller
         ? query(collection(db, 'orders'), where('sellerIds', 'array-contains', user.uid), orderBy('createdAt', 'desc'))
@@ -98,21 +99,22 @@ export const AdminDashboard = () => {
       });
     }
 
-    return () => { 
-      unsubProducts(); 
-      unsubOrders(); 
+    return () => {
+      unsubProducts();
+      unsubOrders();
       unsubUsers();
     };
   }, [user?.uid, isAdmin, isSeller]);
 
   const updateOrderStatus = async (orderId: string, status: OrderStatus) => {
     try {
-      await updateDoc(doc(db, 'orders', orderId), { 
+      await updateDoc(doc(db, 'orders', orderId), {
         status,
         updatedAt: serverTimestamp()
       });
       toast.success(`Order updated to ${status}`);
     } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Demo action failed");
       handleFirestoreError(e, OperationType.UPDATE, `orders/${orderId}`);
     }
   };
@@ -127,6 +129,7 @@ export const AdminDashboard = () => {
       });
       toast.success("Profile updated!");
     } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Demo action failed");
       handleFirestoreError(e, OperationType.UPDATE, `users/${user.uid}`);
     }
   };
@@ -144,6 +147,7 @@ export const AdminDashboard = () => {
       setNewProduct({ name: '', price: '', category: 'Tech', imageUrl: '', description: '', color: 'Black' });
       toast.success("Product listed successfully!");
     } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Demo action failed");
       handleFirestoreError(e, OperationType.CREATE, 'products');
     }
   };
@@ -160,6 +164,7 @@ export const AdminDashboard = () => {
       setEditingProduct(null);
       toast.success("Product updated successfully!");
     } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Demo action failed");
       handleFirestoreError(e, OperationType.UPDATE, `products/${editingProduct.id}`);
     }
   };
@@ -170,10 +175,12 @@ export const AdminDashboard = () => {
       await deleteDoc(doc(db, 'products', id));
       toast.success("Product deleted");
     } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Demo action failed");
       handleFirestoreError(e, OperationType.DELETE, `products/${id}`);
     }
   };
 
+  if (authLoading) return <div className="p-12">Loading demo…</div>;
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
@@ -207,7 +214,7 @@ export const AdminDashboard = () => {
           </div>
 
           <nav className="space-y-1">
-            <button 
+            <button
               onClick={() => setActiveTab('orders')}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm transition-all ${activeTab === 'orders' ? 'bg-brand text-white shadow-lg shadow-brand/20' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}
             >
@@ -216,7 +223,7 @@ export const AdminDashboard = () => {
             </button>
 
             {(isAdmin || isSeller) && (
-              <button 
+              <button
                 onClick={() => setActiveTab('products')}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm transition-all ${activeTab === 'products' ? 'bg-brand text-white shadow-lg shadow-brand/20' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}
               >
@@ -226,7 +233,7 @@ export const AdminDashboard = () => {
             )}
 
             {isAdmin && (
-              <button 
+              <button
                 onClick={() => setActiveTab('users')}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm transition-all ${activeTab === 'users' ? 'bg-brand text-white shadow-lg shadow-brand/20' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}
               >
@@ -236,7 +243,7 @@ export const AdminDashboard = () => {
             )}
 
             {isAdmin && (
-              <button 
+              <button
                 onClick={() => setActiveTab('maintenance')}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm transition-all ${activeTab === 'maintenance' ? 'bg-brand text-white shadow-lg shadow-brand/20' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}
               >
@@ -245,7 +252,7 @@ export const AdminDashboard = () => {
               </button>
             )}
 
-            <button 
+            <button
               onClick={() => setActiveTab('profile')}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm transition-all ${activeTab === 'profile' ? 'bg-brand text-white shadow-lg shadow-brand/20' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}
             >
@@ -258,12 +265,12 @@ export const AdminDashboard = () => {
         <div className="mt-auto p-6 border-t border-slate-100 bg-slate-50/50">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-slate-200 overflow-hidden border-2 border-white shadow-sm">
-              <img 
-                src={profile?.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}`} 
-                alt="avatar" 
+              <img
+                src={profile?.avatarUrl || placeholderImage}
+                alt="avatar"
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}`;
+                  (e.target as HTMLImageElement).src = placeholderImage;
                 }}
               />
             </div>
@@ -281,8 +288,8 @@ export const AdminDashboard = () => {
         <header className="bg-white border-b border-slate-200 px-8 py-6 sticky top-0 z-30 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-4 w-full md:w-auto">
             <h1 className="text-2xl font-black text-slate-900">
-              {activeTab === 'orders' ? (isAdmin || isSeller ? 'Order Management' : 'Purchases') : 
-               activeTab === 'products' ? 'Inventory Control' : 
+              {activeTab === 'orders' ? (isAdmin || isSeller ? 'Order Management' : 'Purchases') :
+               activeTab === 'products' ? 'Inventory Control' :
                activeTab === 'users' ? 'User Management' :
                activeTab === 'profile' ? 'Account Settings' : 'System Maintenance'}
             </h1>
@@ -305,10 +312,10 @@ export const AdminDashboard = () => {
                   <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center">
                     <BarChart3 size={24} />
                   </div>
-                  <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+12.5%</span>
+                  <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">Demo</span>
                 </div>
                 <p className="text-sm font-bold text-slate-400">Total Revenue</p>
-                <h3 className="text-2xl font-black text-slate-900">${totalRevenue.toLocaleString()}</h3>
+                <h3 className="text-2xl font-black text-slate-900">RM{totalRevenue.toLocaleString()}</h3>
               </div>
 
               <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
@@ -328,7 +335,7 @@ export const AdminDashboard = () => {
                   </div>
                 </div>
                 <p className="text-sm font-bold text-slate-400">{isAdmin ? 'Total Registered' : 'Customer Reach'}</p>
-                <h3 className="text-2xl font-black text-slate-900">{isAdmin ? users.length : orders.length}</h3>
+                <h3 className="text-2xl font-black text-slate-900">{isAdmin ? users.length : new Set(orders.map(o => o.userId)).size}</h3>
               </div>
 
               <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
@@ -376,12 +383,12 @@ export const AdminDashboard = () => {
                           <td className="px-8 py-5">
                             <div className="flex items-center gap-4">
                               <div className="w-10 h-10 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
-                                <img 
-                                  src={u.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${u.email}`} 
-                                  alt="" 
-                                  className="w-full h-full object-cover" 
+                                <img
+                                  src={u.avatarUrl || placeholderImage}
+                                  alt=""
+                                  className="w-full h-full object-cover"
                                   onError={(e) => {
-                                    (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${u.email}`;
+                                    (e.target as HTMLImageElement).src = placeholderImage;
                                   }}
                                 />
                               </div>
@@ -399,10 +406,10 @@ export const AdminDashboard = () => {
                             </span>
                           </td>
                           <td className="px-8 py-5 text-xs text-slate-400 font-bold">
-                            {u.createdAt?.toDate ? new Date(u.createdAt.toDate()).toLocaleDateString() : 'Recent'}
+                            {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'Recent'}
                           </td>
                           <td className="px-8 py-5 text-right">
-                            <span className="px-2 py-1 bg-emerald-50 text-emerald-600 text-[9px] font-black uppercase tracking-widest rounded-md">Verified</span>
+                            <span className="px-2 py-1 bg-emerald-50 text-emerald-600 text-[9px] font-black uppercase tracking-widest rounded-md">Demo account</span>
                           </td>
                         </tr>
                       ))}
@@ -426,12 +433,12 @@ export const AdminDashboard = () => {
                       <div className="flex-shrink-0">
                         <div className="relative group">
                           <div className="w-40 h-40 rounded-[40px] overflow-hidden border-4 border-slate-50 shadow-xl bg-slate-100">
-                            <img 
-                              src={profileData.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}`} 
-                              alt="Profile" 
+                            <img
+                              src={profileData.avatarUrl || placeholderImage}
+                              alt="Profile"
                               className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500"
                               onError={(e) => {
-                                (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}`;
+                                (e.target as HTMLImageElement).src = placeholderImage;
                               }}
                             />
                           </div>
@@ -451,18 +458,18 @@ export const AdminDashboard = () => {
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
                               <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Full Name</label>
-                              <input 
+                              <input
                                 required
-                                className="w-full p-4 rounded-2xl bg-slate-50 border-transparent border focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/5 outline-none transition-all font-bold text-slate-900" 
+                                className="w-full p-4 rounded-2xl bg-slate-50 border-transparent border focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/5 outline-none transition-all font-bold text-slate-900"
                                 value={profileData.displayName}
                                 onChange={e => setProfileData({...profileData, displayName: e.target.value})}
                               />
                             </div>
                             <div className="space-y-2">
                               <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Email Address (Read-only)</label>
-                              <input 
+                              <input
                                 disabled
-                                className="w-full p-4 rounded-2xl bg-slate-100 border-transparent border outline-none font-bold text-slate-400 cursor-not-allowed" 
+                                className="w-full p-4 rounded-2xl bg-slate-100 border-transparent border outline-none font-bold text-slate-400 cursor-not-allowed"
                                 value={user.email || ''}
                               />
                             </div>
@@ -470,8 +477,8 @@ export const AdminDashboard = () => {
 
                           <div className="space-y-2">
                             <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Avatar URL</label>
-                            <input 
-                              className="w-full p-4 rounded-2xl bg-slate-50 border-transparent border focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/5 outline-none transition-all font-bold text-slate-900 placeholder:text-slate-300" 
+                            <input
+                              className="w-full p-4 rounded-2xl bg-slate-50 border-transparent border focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/5 outline-none transition-all font-bold text-slate-900 placeholder:text-slate-300"
                               placeholder="https://..."
                               value={profileData.avatarUrl}
                               onChange={e => setProfileData({...profileData, avatarUrl: e.target.value})}
@@ -479,8 +486,8 @@ export const AdminDashboard = () => {
                           </div>
 
                           <div className="pt-4">
-                            <button 
-                              type="submit" 
+                            <button
+                              type="submit"
                               className="bg-brand text-white px-10 py-4 rounded-2xl font-black shadow-xl shadow-brand/20 hover:scale-[1.02] active:scale-95 transition-all w-full md:w-auto"
                             >
                               Save Changes
@@ -490,7 +497,7 @@ export const AdminDashboard = () => {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="bg-slate-50 p-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-slate-400 border border-slate-200">
@@ -501,8 +508,8 @@ export const AdminDashboard = () => {
                         <p className="text-xs font-bold text-slate-400">{profile?.role === 'seller' ? 'Elite Merchant' : 'Valued Customer'}</p>
                       </div>
                     </div>
-                    
-                    <button onClick={() => window.location.href = '/logout'} className="flex items-center gap-2 text-red-500 font-black text-xs uppercase tracking-widest hover:bg-red-50 px-6 py-3 rounded-xl transition-all">
+
+                    <button onClick={() => void signOut(auth).then(() => { window.location.href = '/login'; })} className="flex items-center gap-2 text-red-500 font-black text-xs uppercase tracking-widest hover:bg-red-50 px-6 py-3 rounded-xl transition-all">
                       <LogOut size={16} /> Sign Out
                     </button>
                   </div>
@@ -511,7 +518,7 @@ export const AdminDashboard = () => {
             )}
 
             {activeTab === 'orders' && (
-          <motion.div 
+          <motion.div
             key="orders"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -551,10 +558,10 @@ export const AdminDashboard = () => {
                           <div className="flex -space-x-3 overflow-hidden">
                             {order.items.slice(0, 3).map((item, idx) => (
                               <div key={idx} className="inline-block h-8 w-8 rounded-lg ring-2 ring-white overflow-hidden bg-slate-100" title={item.name}>
-                                <img 
-                                  src={item.imageUrl} 
-                                  alt="" 
-                                  className="h-full w-full object-cover" 
+                                <img
+                                  src={item.imageUrl}
+                                  alt=""
+                                  className="h-full w-full object-cover"
                                   onError={(e) => {
                                     (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
                                   }}
@@ -569,11 +576,11 @@ export const AdminDashboard = () => {
                           </div>
                         </td>
                         <td className="px-8 py-6">
-                          <p className="font-black text-slate-900">${order.totalAmount}</p>
+                          <p className="font-black text-slate-900">RM{order.totalAmount}</p>
                           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">USD</p>
                         </td>
                         <td className="px-8 py-6">
-                          <button 
+                          <button
                             onClick={() => setSelectedOrder(order)}
                             className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 text-slate-400 hover:text-brand transition-colors"
                           >
@@ -592,7 +599,7 @@ export const AdminDashboard = () => {
                         </td>
                         {(isAdmin || isSeller) && (
                           <td className="px-8 py-6">
-                            <select 
+                            <select
                               className="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs font-black text-slate-600 outline-none focus:ring-2 focus:ring-brand appearance-none hover:bg-white transition-all cursor-pointer"
                               value={order.status}
                               onChange={(e) => updateOrderStatus(order.id, e.target.value as OrderStatus)}
@@ -614,7 +621,7 @@ export const AdminDashboard = () => {
         )}
 
         {activeTab === 'products' && (
-          <motion.div 
+          <motion.div
             key="products"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -628,7 +635,7 @@ export const AdminDashboard = () => {
                   </div>
                   <span className="font-bold text-slate-900">Current Inventory ({products.length} Items)</span>
                 </div>
-                <button 
+                <button
                   onClick={() => setIsAddingProduct(true)}
                   className="flex items-center gap-2 bg-brand text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-brand/20 hover:scale-[1.02] active:scale-95 transition-all"
                 >
@@ -732,10 +739,10 @@ export const AdminDashboard = () => {
                         <td className="px-8 py-4">
                           <div className="flex items-center gap-4">
                             <div className="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-100">
-                              <img 
-                                src={p.imageUrl} 
-                                alt="" 
-                                className="w-full h-full object-cover" 
+                              <img
+                                src={p.imageUrl}
+                                alt=""
+                                className="w-full h-full object-cover"
                                 onError={(e) => {
                                   (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
                                 }}
@@ -750,7 +757,7 @@ export const AdminDashboard = () => {
                         <td className="px-8 py-4 text-sm">
                           <span className="px-3 py-1 bg-slate-100 text-slate-600 rounded-lg text-[10px] font-black uppercase tracking-widest">{p.category}</span>
                         </td>
-                        <td className="px-8 py-4 text-sm font-black text-slate-900">${p.price}</td>
+                        <td className="px-8 py-4 text-sm font-black text-slate-900">RM{p.price}</td>
                         <td className="px-8 py-4 text-xs text-slate-400 font-bold">{p.sellerId?.slice(0, 8) || 'SYSTEM'}</td>
                         <td className="px-8 py-4">
                           <div className="flex items-center gap-2">
@@ -760,13 +767,13 @@ export const AdminDashboard = () => {
                         </td>
                         <td className="px-8 py-4 text-right">
                           <div className="flex justify-end gap-2">
-                            <button 
+                            <button
                               onClick={() => setEditingProduct(p)}
                               className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 text-slate-400 hover:bg-brand hover:text-white transition-all"
                             >
                               <Eye size={14} />
                             </button>
-                            <button 
+                            <button
                               onClick={() => handleDeleteProduct(p.id)}
                               className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 text-red-400 hover:bg-red-500 hover:text-white transition-all"
                             >
@@ -784,7 +791,7 @@ export const AdminDashboard = () => {
         )}
 
         {activeTab === 'maintenance' && (
-          <motion.div 
+          <motion.div
             key="maintenance"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -801,10 +808,11 @@ export const AdminDashboard = () => {
               </p>
 
               <div className="grid gap-4">
-                <button 
+                <button
                   onClick={async () => {
                     setIsMaintenanceLoading(true);
                     try {
+                      if (!confirm("Restore fictional demo fixtures? Local changes will be replaced.")) return;
                       await seedFullDemoSuite();
                       toast.success('Full platform demo suite deployed');
                     } catch (e) {
@@ -820,12 +828,13 @@ export const AdminDashboard = () => {
                   Generate Full Demo Suite
                 </button>
 
-                <button 
+                <button
                   onClick={async () => {
                     setIsMaintenanceLoading(true);
                     try {
+                      if (!confirm("Restore fictional demo fixtures? Local changes will be replaced.")) return;
                       await seed50Products();
-                      toast.success('50 Products seeded');
+                      toast.success('Demo fixtures restored');
                     } catch (e) {
                       toast.error('Seeding failed');
                     } finally {
@@ -836,17 +845,17 @@ export const AdminDashboard = () => {
                   className="w-full bg-slate-900 text-white py-6 rounded-3xl font-black text-lg hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50"
                 >
                   {isMaintenanceLoading ? <Loader2 className="animate-spin" /> : <Plus size={24} />}
-                  Seed 50 Premium Products
+                  Restore Demo Fixtures
                 </button>
 
                 <button
                   disabled={isMaintenanceLoading}
                   onClick={async () => {
-                    if (!confirm("WIPE ENTIRE DATABASE? This will remove Products, Orders, and Profiles.")) return;
+                    if (!confirm("Clear fictional products, orders and reviews from this browser?")) return;
                     setIsMaintenanceLoading(true);
                     try {
                       await clearDatabase();
-                      toast.success("Database wiped successfully");
+                      toast.success("Local demo data cleared");
                     } catch (e) {
                       toast.error("Wipe failed");
                     } finally {
@@ -867,14 +876,14 @@ export const AdminDashboard = () => {
       <AnimatePresence>
         {selectedOrder && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedOrder(null)}
-              className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" 
+              className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
             />
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -901,14 +910,7 @@ export const AdminDashboard = () => {
                   </div>
                   <div>
                     <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Payment Verification</h4>
-                    <a 
-                      href={selectedOrder.paymentProofUrl} 
-                      target="_blank" 
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 bg-brand/10 text-brand px-4 py-2 rounded-xl text-xs font-black hover:bg-brand/20 transition-all"
-                    >
-                      <Eye size={14} /> Open Receipt
-                    </a>
+                    <span className="text-sm text-slate-500">Simulated payment — no receipt stored.</span>
                     <div className="mt-4">
                       <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Status</p>
                       <span className={`px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest ${
@@ -927,10 +929,10 @@ export const AdminDashboard = () => {
                     {selectedOrder.items.map((item, idx) => (
                       <div key={idx} className={`flex items-center gap-4 p-4 rounded-2xl border ${isSeller && item.sellerId !== user.uid ? 'bg-slate-50/50 opacity-60 border-slate-100' : 'bg-white border-slate-100 shadow-sm'}`}>
                         <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0">
-                          <img 
-                            src={item.imageUrl} 
-                            alt="" 
-                            className="w-full h-full object-cover" 
+                          <img
+                            src={item.imageUrl}
+                            alt=""
+                            className="w-full h-full object-cover"
                             onError={(e) => {
                               (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
                             }}
@@ -938,10 +940,10 @@ export const AdminDashboard = () => {
                         </div>
                         <div className="flex-1">
                           <p className="font-black text-slate-900 text-sm">{item.name}</p>
-                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Qty: {item.quantity} × ${item.price}</p>
+                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Qty: {item.quantity} × RM{item.price}</p>
                         </div>
                         <div className="text-right">
-                          <p className="font-black text-slate-900">${item.price * item.quantity}</p>
+                          <p className="font-black text-slate-900">RM{item.price * item.quantity}</p>
                           {isSeller && item.sellerId === user.uid && (
                             <span className="text-[9px] font-black text-brand uppercase tracking-tighter">Your Product</span>
                           )}
@@ -955,12 +957,12 @@ export const AdminDashboard = () => {
               <div className="p-8 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
                 <div>
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Order Amount</p>
-                  <p className="text-2xl font-black text-slate-900">${selectedOrder.totalAmount}</p>
+                  <p className="text-2xl font-black text-slate-900">RM{selectedOrder.totalAmount}</p>
                 </div>
                 {(isAdmin || isSeller) && (
                   <div className="flex gap-2">
                     {selectedOrder.status === 'Pending' && (
-                      <button 
+                      <button
                         onClick={() => { updateOrderStatus(selectedOrder.id, 'Confirmed'); setSelectedOrder(null); }}
                         className="bg-brand text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-brand/20 hover:scale-[1.02] active:scale-95 transition-all"
                       >
@@ -968,7 +970,7 @@ export const AdminDashboard = () => {
                       </button>
                     )}
                     {selectedOrder.status === 'Confirmed' && (
-                      <button 
+                      <button
                         onClick={() => { updateOrderStatus(selectedOrder.id, 'Shipped'); setSelectedOrder(null); }}
                         className="bg-purple-600 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-purple-200 hover:scale-[1.02] active:scale-95 transition-all"
                       >
