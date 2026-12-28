@@ -1,0 +1,16 @@
+name: Feature proposal
+description: Suggest a focused educational improvement
+labels: [feature]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation and proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and verification plan
+    validations:
+      required: true

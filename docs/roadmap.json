@@ -1,0 +1,902 @@
+{
+  "milestones": [
+    "MVP 1 - Foundation",
+    "MVP 2 - Customer Experience",
+    "MVP 3 - Nexus ERP and Seller Center",
+    "MVP 4 - Quality and Accessibility",
+    "MVP 5 - Supabase and PostgreSQL"
+  ],
+  "labels": {
+    "accessibility": [
+      "1d76db",
+      "SmartShop accessibility work"
+    ],
+    "analytics": [
+      "1d76db",
+      "SmartShop analytics work"
+    ],
+    "architecture": [
+      "1d76db",
+      "SmartShop architecture work"
+    ],
+    "assets": [
+      "1d76db",
+      "SmartShop assets work"
+    ],
+    "auth": [
+      "1d76db",
+      "SmartShop auth work"
+    ],
+    "backend": [
+      "1d76db",
+      "SmartShop backend work"
+    ],
+    "bug": [
+      "1d76db",
+      "SmartShop bug work"
+    ],
+    "database": [
+      "1d76db",
+      "SmartShop database work"
+    ],
+    "deployment": [
+      "1d76db",
+      "SmartShop deployment work"
+    ],
+    "documentation": [
+      "1d76db",
+      "SmartShop documentation work"
+    ],
+    "erp": [
+      "1d76db",
+      "SmartShop erp work"
+    ],
+    "export": [
+      "1d76db",
+      "SmartShop export work"
+    ],
+    "feature": [
+      "1d76db",
+      "SmartShop feature work"
+    ],
+    "i18n": [
+      "1d76db",
+      "SmartShop i18n work"
+    ],
+    "inventory": [
+      "1d76db",
+      "SmartShop inventory work"
+    ],
+    "orders": [
+      "1d76db",
+      "SmartShop orders work"
+    ],
+    "performance": [
+      "1d76db",
+      "SmartShop performance work"
+    ],
+    "responsive": [
+      "1d76db",
+      "SmartShop responsive work"
+    ],
+    "security": [
+      "1d76db",
+      "SmartShop security work"
+    ],
+    "supabase": [
+      "1d76db",
+      "SmartShop supabase work"
+    ],
+    "testing": [
+      "1d76db",
+      "SmartShop testing work"
+    ],
+    "ux": [
+      "1d76db",
+      "SmartShop ux work"
+    ],
+    "difficulty: beginner": [
+      "0e8a16",
+      "Approachable starter task"
+    ],
+    "difficulty: intermediate": [
+      "fbca04",
+      "Requires some project familiarity"
+    ],
+    "difficulty: advanced": [
+      "b60205",
+      "Requires deeper implementation or security expertise"
+    ],
+    "good first issue": [
+      "7057ff",
+      "Suitable for new contributors"
+    ],
+    "help wanted": [
+      "008672",
+      "Community contributions welcome"
+    ],
+    "priority: high": [
+      "b60205",
+      "Important foundational or safety work"
+    ],
+    "priority: medium": [
+      "fbca04",
+      "Normal planned work"
+    ],
+    "needs-review": [
+      "c5def5",
+      "SmartShop needs-review"
+    ]
+  },
+  "issues": [
+    {
+      "id": 1,
+      "title": "Document demo data lifecycle",
+      "difficulty": "beginner",
+      "area": "documentation",
+      "criteria": "Explain reset, browser-local persistence and role switching; distinguish simulated roles from real authentication.",
+      "path": "docs/local-development.md",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "documentation",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Add distinct fictional product artwork",
+      "difficulty": "beginner",
+      "area": "assets",
+      "criteria": "Provide ten matching locally stored original or properly licensed images with attribution and descriptive alt text; no external image service required.",
+      "path": "src/demoBackend.ts, public/",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "assets",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Add local hero banner assets",
+      "difficulty": "beginner",
+      "area": "assets",
+      "criteria": "Replace remote banner dependencies with appropriately licensed local assets and document attribution.",
+      "path": "src/pages/Home.tsx, public/",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "assets",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Document Windows and Unix development commands",
+      "difficulty": "beginner",
+      "area": "documentation",
+      "criteria": "Provide copyable commands for CMD, PowerShell and Unix; identify which commands were actually tested.",
+      "path": "docs/local-development.md",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "documentation",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Add environment-free quick start smoke test",
+      "difficulty": "intermediate",
+      "area": "testing",
+      "criteria": "Verify install, build and startup without any Firebase or Supabase credentials; document result.",
+      "path": "package.json, tests/",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "testing",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Improve demo data recovery",
+      "difficulty": "intermediate",
+      "area": "backend",
+      "criteria": "Handle malformed or unsupported persisted schema without crashing; test fallback and version migration.",
+      "path": "src/demoBackend.ts",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "backend",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Replace untyped demo records with domain types",
+      "difficulty": "advanced",
+      "area": "architecture",
+      "criteria": "Introduce typed product, order and user repositories while retaining existing demo behavior and test coverage.",
+      "path": "src/demoBackend.ts, src/types.ts",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "architecture",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: high"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Add demo persistence tests",
+      "difficulty": "intermediate",
+      "area": "testing",
+      "criteria": "Cover reload, corrupt storage and reset with controlled fixtures; avoid real browser data.",
+      "path": "src/demoBackend.ts, tests/",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "testing",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Document system architecture and role boundaries",
+      "difficulty": "beginner",
+      "area": "documentation",
+      "criteria": "Diagram customer, seller and admin flows; explain that browser permissions are not security boundaries.",
+      "path": "docs/",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "documentation",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Improve demo reset confirmation",
+      "difficulty": "beginner",
+      "area": "ux",
+      "criteria": "Clearly identify affected local records and require confirmation before reset; test cancellation.",
+      "path": "src/pages/AdminDashboard.tsx, src/utils/dbMaintenance.ts",
+      "milestone": "MVP 1 - Foundation",
+      "labels": [
+        "ux",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Add product price range filters",
+      "difficulty": "beginner",
+      "area": "feature",
+      "criteria": "Allow minimum and maximum MYR price filtering; validate inverted ranges and empty results.",
+      "path": "src/pages/Home.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "feature",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Add catalogue sorting controls",
+      "difficulty": "beginner",
+      "area": "feature",
+      "criteria": "Support price ascending and descending and name sorting; preserve active search and category.",
+      "path": "src/pages/Home.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "feature",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Improve empty search states",
+      "difficulty": "beginner",
+      "area": "ux",
+      "criteria": "Show helpful empty results with clear-filter action and accessible text.",
+      "path": "src/pages/Home.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "ux",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Add product stock indicators",
+      "difficulty": "beginner",
+      "area": "feature",
+      "criteria": "Display in-stock, low-stock and unavailable states; prevent adding unavailable products.",
+      "path": "src/pages/Home.tsx, src/pages/ProductDetails.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "feature",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Validate cart quantity controls",
+      "difficulty": "intermediate",
+      "area": "bug",
+      "criteria": "Reject invalid quantities and enforce available stock; include zero and excess-stock tests.",
+      "path": "src/context/CartContext.tsx, src/pages/Cart.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "bug",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Improve wishlist empty state and persistence",
+      "difficulty": "beginner",
+      "area": "ux",
+      "criteria": "Provide return-to-shop action and verify wishlist restoration across refresh.",
+      "path": "src/context/WishlistContext.tsx, src/pages/Wishlist.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "ux",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Add recently viewed products",
+      "difficulty": "intermediate",
+      "area": "feature",
+      "criteria": "Maintain a bounded list of local product IDs and exclude removed items; no tracking service.",
+      "path": "src/pages/ProductDetails.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "feature",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Add review form validation and feedback",
+      "difficulty": "beginner",
+      "area": "ux",
+      "criteria": "Explain required rating and comment; show success and errors; prevent blank reviews.",
+      "path": "src/pages/ProductDetails.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "ux",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Add printable fictional order summary",
+      "difficulty": "intermediate",
+      "area": "feature",
+      "criteria": "Generate a print-friendly order summary with unique ID, MYR totals and prominent demo notice.",
+      "path": "src/pages/OrderTracking.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "feature",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Improve checkout confirmation page",
+      "difficulty": "intermediate",
+      "area": "ux",
+      "criteria": "Show generated order ID, computed total and navigation to tracking; no real payment information.",
+      "path": "src/pages/Checkout.tsx",
+      "milestone": "MVP 2 - Customer Experience",
+      "labels": [
+        "ux",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Add ERP overview tab with sales charts",
+      "difficulty": "intermediate",
+      "area": "analytics",
+      "criteria": "Calculate chart series from fictional orders, define revenue status inclusion and display empty state.",
+      "path": "src/pages/AdminDashboard.tsx",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "analytics",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Add order date range filters",
+      "difficulty": "beginner",
+      "area": "analytics",
+      "criteria": "Filter by inclusive date range; document timezone behavior and test boundaries.",
+      "path": "src/pages/AdminDashboard.tsx",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "analytics",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Add low-stock inventory view",
+      "difficulty": "beginner",
+      "area": "inventory",
+      "criteria": "Display products below a documented configurable threshold; preserve seller scope.",
+      "path": "src/pages/AdminDashboard.tsx",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "inventory",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Add inventory stock editing validation",
+      "difficulty": "intermediate",
+      "area": "inventory",
+      "criteria": "Accept nonnegative integer stock only, reject invalid updates and verify seller ownership behavior.",
+      "path": "src/pages/AdminDashboard.tsx, src/demoBackend.ts",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "inventory",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: high"
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Add fictional inventory CSV export",
+      "difficulty": "intermediate",
+      "area": "export",
+      "criteria": "Export visible inventory only, escape CSV cells including formula-leading content, test commas and quotes.",
+      "path": "src/pages/AdminDashboard.tsx, tests/",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "export",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Harden existing transaction CSV export",
+      "difficulty": "intermediate",
+      "area": "export",
+      "criteria": "Verify MYR amounts and seller-specific lines; prevent spreadsheet formula interpretation and add tests.",
+      "path": "src/pages/AdminDashboard.tsx, tests/",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "export",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Add order status transition rules",
+      "difficulty": "intermediate",
+      "area": "orders",
+      "criteria": "Define permitted transitions and prevent invalid jumps or reversal; test both management roles.",
+      "path": "src/demoBackend.ts, src/pages/AdminDashboard.tsx",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "orders",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: high"
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Add seller-specific fulfillment workflow design",
+      "difficulty": "advanced",
+      "area": "orders",
+      "criteria": "Design and test independent fulfillment states for multi-seller orders without granting whole-order control.",
+      "path": "src/demoBackend.ts, docs/",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "orders",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Add user registry role filters",
+      "difficulty": "beginner",
+      "area": "erp",
+      "criteria": "Filter fictional users by customer, seller and administrator; show count and empty state.",
+      "path": "src/pages/AdminDashboard.tsx",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "erp",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Add ERP revenue calculation tests",
+      "difficulty": "intermediate",
+      "area": "analytics",
+      "criteria": "Define which order statuses count toward revenue and verify seller totals, empty dataset and refunds policy.",
+      "path": "src/pages/AdminDashboard.tsx, tests/",
+      "milestone": "MVP 3 - Nexus ERP and Seller Center",
+      "labels": [
+        "analytics",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 31,
+      "title": "Audit and improve keyboard navigation",
+      "difficulty": "intermediate",
+      "area": "accessibility",
+      "criteria": "Verify keyboard operation, visible focus and sensible tab sequence for storefront and ERP.",
+      "path": "src/App.tsx, src/pages/",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "accessibility",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Improve mobile ERP sidebar",
+      "difficulty": "intermediate",
+      "area": "responsive",
+      "criteria": "Add usable collapsed navigation at narrow widths with keyboard and touch support.",
+      "path": "src/pages/AdminDashboard.tsx",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "responsive",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 33,
+      "title": "Complete English and Malay demo translations",
+      "difficulty": "beginner",
+      "area": "i18n",
+      "criteria": "Translate demo banner, role selector and management labels consistently; verify language switching.",
+      "path": "src/i18n/translations.ts, src/pages/",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "i18n",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 34,
+      "title": "Audit contrast and form labels",
+      "difficulty": "beginner",
+      "area": "accessibility",
+      "criteria": "Address low-contrast text and missing accessible form names; record measured checks.",
+      "path": "src/index.css, src/pages/",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "accessibility",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 35,
+      "title": "Add lazy loading for product images",
+      "difficulty": "beginner",
+      "area": "performance",
+      "criteria": "Use appropriate loading behavior and dimensions; verify layout stability and above-fold behavior.",
+      "path": "src/pages/Home.tsx",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "performance",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 36,
+      "title": "Split large routes into lazy-loaded chunks",
+      "difficulty": "intermediate",
+      "area": "performance",
+      "criteria": "Load ERP and other heavy routes on demand with loading fallback; compare actual build output.",
+      "path": "src/App.tsx, vite.config.ts",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "performance",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 37,
+      "title": "Add browser customer journey regression",
+      "difficulty": "intermediate",
+      "area": "testing",
+      "criteria": "Automate role selection, cart, simulated checkout and order tracking on fictional data.",
+      "path": "tests/",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "testing",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 38,
+      "title": "Add browser seller and admin journeys",
+      "difficulty": "advanced",
+      "area": "testing",
+      "criteria": "Verify role switching, inventory management and admin-only views; confirm customer denied management UI.",
+      "path": "tests/",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "testing",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 39,
+      "title": "Add responsive viewport regression checks",
+      "difficulty": "intermediate",
+      "area": "responsive",
+      "criteria": "Verify catalogue, detail page and ERP at narrow and desktop viewport widths; capture actual results.",
+      "path": "tests/",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "responsive",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 40,
+      "title": "Add static hosting and deep-link documentation",
+      "difficulty": "beginner",
+      "area": "deployment",
+      "criteria": "Explain Vite build, SPA fallback and deployment without database credentials; test supported host or mark unverified.",
+      "path": "docs/",
+      "milestone": "MVP 4 - Quality and Accessibility",
+      "labels": [
+        "deployment",
+        "difficulty: beginner",
+        "help wanted",
+        "priority: medium",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 41,
+      "title": "Review PostgreSQL starter schema",
+      "difficulty": "advanced",
+      "area": "database",
+      "criteria": "Validate existing draft on a disposable database; document foreign keys, constraints and missing migrations.",
+      "path": "supabase/migrations/",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "database",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: high"
+      ]
+    },
+    {
+      "id": 42,
+      "title": "Implement Supabase mode configuration",
+      "difficulty": "intermediate",
+      "area": "supabase",
+      "criteria": "Keep demo as default; validate optional project URL and publishable key; fail closed on invalid configuration.",
+      "path": "src/, .env.example",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "supabase",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 43,
+      "title": "Implement Supabase Auth adapter",
+      "difficulty": "advanced",
+      "area": "auth",
+      "criteria": "Add real sign-in and sign-out in optional mode; create profiles through trusted provisioning; keep demo separate.",
+      "path": "src/context/AuthContext.tsx, supabase/",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "auth",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: high"
+      ]
+    },
+    {
+      "id": 44,
+      "title": "Implement database role authorization",
+      "difficulty": "advanced",
+      "area": "security",
+      "criteria": "Use trusted role assignment and RLS policies; prove customers cannot self-promote or read another customer's data.",
+      "path": "supabase/migrations/, tests/",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "security",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: high"
+      ]
+    },
+    {
+      "id": 45,
+      "title": "Implement PostgreSQL product repository",
+      "difficulty": "advanced",
+      "area": "database",
+      "criteria": "Read catalogue and authorize product writes by owner/admin; preserve demo repository and test denial.",
+      "path": "src/, supabase/",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "database",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 46,
+      "title": "Implement atomic PostgreSQL checkout",
+      "difficulty": "advanced",
+      "area": "database",
+      "criteria": "Compute prices from catalog, lock stock and create order and lines in one transaction; test oversell and rollback.",
+      "path": "supabase/migrations/, tests/",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "database",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: high"
+      ]
+    },
+    {
+      "id": 47,
+      "title": "Implement scoped seller order queries",
+      "difficulty": "advanced",
+      "area": "security",
+      "criteria": "Expose only authorized seller line items and required fulfillment fields; test mixed-seller isolation.",
+      "path": "supabase/migrations/, tests/",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "security",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: high"
+      ]
+    },
+    {
+      "id": 48,
+      "title": "Add repeatable fictional SQL seed data",
+      "difficulty": "intermediate",
+      "area": "database",
+      "criteria": "Seed only disposable development databases, with deterministic records and explicit guard against production use.",
+      "path": "supabase/",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "database",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    },
+    {
+      "id": 49,
+      "title": "Add database RLS regression suite",
+      "difficulty": "advanced",
+      "area": "testing",
+      "criteria": "Verify anonymous, customer, seller and admin allow/deny matrix on disposable database; include cross-account attempts.",
+      "path": "supabase/, tests/",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "testing",
+        "difficulty: advanced",
+        "help wanted",
+        "priority: high"
+      ]
+    },
+    {
+      "id": 50,
+      "title": "Document full-stack Supabase setup",
+      "difficulty": "intermediate",
+      "area": "documentation",
+      "criteria": "Provide setup, migrations, test instructions and limits; never ask for service-role keys in frontend or issue comments.",
+      "path": "docs/supabase-migration.md",
+      "milestone": "MVP 5 - Supabase and PostgreSQL",
+      "labels": [
+        "documentation",
+        "difficulty: intermediate",
+        "help wanted",
+        "priority: medium"
+      ]
+    }
+  ]
+}
