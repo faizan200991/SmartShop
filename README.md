@@ -11,6 +11,22 @@ SmartShop is a learning project for exploring e-commerce workflows, seller opera
 
 ## Application Screenshots
 
+### Home Page
+
+![Home Page](docs/screenshots/home-hero.png)
+
+### Product Catalogue
+
+![Product Catalogue](docs/screenshots/catalogue.png)
+
+### Seller Center
+
+![Seller Center](docs/screenshots/seller-center.png)
+
+### Nexus ERP Admin Dashboard
+
+![Nexus ERP Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
 ## Features
 
 | Customer storefront | Seller Center | Nexus ERP |
@@ -91,22 +107,3 @@ This project is not a commercial store. All orders and payments are simulated, a
 ## Maintainer
 
 [Zikrullah Faizan](https://github.com/faizan200991)
-
-
-Screenshots of the educational marketplace using fictional demo data.
-
-### Home Page
-
-![Home Page](docs/screenshots/home-hero.png)
-
-### Product Catalogue
-
-![Product Catalogue](docs/screenshots/catalogue.png)
-
-### Seller Center
-
-![Seller Center](docs/screenshots/seller-center.png)
-
-### Nexus ERP Admin Dashboard
-
-![Nexus ERP Admin Dashboard](docs/screenshots/admin-dashboard.png)
