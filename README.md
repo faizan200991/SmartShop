@@ -104,6 +104,10 @@ Report security concerns using the [security policy](SECURITY.md), not a public 
 
 This project is not a commercial store. All orders and payments are simulated, and local role switching is not real authentication or authorization. Browser-local data is editable by the browser owner. Do not enter real personal, financial or customer information. Bundled demo illustrations are simple placeholders. External fonts and optional user-entered image URLs may still load remotely. Review third-party licenses before redistribution.
 
+## Hero banner assets
+
+The homepage carousel uses the original SVG illustrations in `public/demo/hero-1.svg` through `hero-4.svg`. These were created for SmartShop, have no third-party image source, and are distributed under this repository's MIT License (© 2026 Zikrullah Faizan).
+
 ## Maintainer
 
 [Zikrullah Faizan](https://github.com/faizan200991)

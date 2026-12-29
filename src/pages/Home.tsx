@@ -61,28 +61,28 @@ export const Home = () => {
       id: 1,
       title: "Elevate Your Gaming Setup",
       subtitle: "Explore fictional tech products in the demo catalogue.",
-      image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=1000",
+      image: "/demo/hero-1.svg",
       accent: "bg-orange-500"
     },
     {
       id: 2,
       title: "The Future of Wearables",
       subtitle: "Explore simulated product listings and shopping workflows.",
-      image: "https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&fit=crop&q=80&w=1000",
+      image: "/demo/hero-2.svg",
       accent: "bg-blue-600"
     },
     {
       id: 3,
       title: "Curated Style, Unmatched Comfort",
       subtitle: "Browse fictional fashion items and try the wishlist.",
-      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1000",
+      image: "/demo/hero-3.svg",
       accent: "bg-emerald-600"
     },
     {
       id: 4,
       title: "Reimagine Your Living Space",
       subtitle: "Explore home and lifestyle demo products.",
-      image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=1000",
+      image: "/demo/hero-4.svg",
       accent: "bg-purple-600"
     }
   ];
@@ -118,7 +118,7 @@ export const Home = () => {
               alt="Promotion"
               className="w-full h-full object-cover"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
+                (e.target as HTMLImageElement).src = "/demo/hero-1.svg";
               }}
             />
           </motion.div>
@@ -282,7 +282,7 @@ export const Home = () => {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800";
+                      (e.target as HTMLImageElement).src = "/demo/product-fallback.svg";
                     }}
                   />
                   {/* Status Badges */}
