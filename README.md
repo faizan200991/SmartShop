@@ -67,7 +67,7 @@ flowchart TD
 - **Current data layer:** fictional seed data and local browser persistence.
 - **Future data layer:** optional Supabase Auth and PostgreSQL. The starter SQL schema is not a connected or verified production database.
 
-See [local development](docs/local-development.md) and [Supabase migration](docs/supabase-migration.md).
+See [architecture and role boundaries](docs/architecture.md), [local development](docs/local-development.md) and [Supabase migration](docs/supabase-migration.md).
 
 ## Development and validation
 
