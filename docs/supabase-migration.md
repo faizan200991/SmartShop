@@ -12,13 +12,12 @@ To try the database migrations locally, install [Docker](https://docs.docker.com
 
 ```sh
 npm ci
-supabase init
 supabase start
 supabase db reset
 supabase status
 ```
 
-`supabase init` creates the CLI configuration under `supabase/` (currently `config.jsonc`); keep the existing migration files in `supabase/migrations/`. Run `supabase init` only if no CLI config file exists in `supabase/`. `supabase start` launches the local stack in Docker. `supabase db reset` recreates its local database and applies the migrations in timestamp order; it deletes data in that local database. Review the CLI output and confirm both migrations completed. `supabase status` shows local service information.
+The checked-in `supabase/config.toml` enables `supabase/seed.sql` after migrations during `supabase db reset`. Reset recreates its local database and deletes its data. Review the CLI output and confirm both migrations and the seed completed. The seed contains deterministic fictional records and refuses to run unless the database has Supabase's default local-development JWT secret configured. If you have customized that local setting, the seed intentionally fails closed. `supabase status` shows local service information.
 
 Stop the local services when finished:
 
@@ -36,6 +35,8 @@ The files in `supabase/migrations/` run in timestamp order:
 2. `20261231000100_seller_order_queries.sql` adds customer name, phone, and address fields to orders, then defines `get_seller_order_items()`. The function returns order and fulfillment details for order lines belonging to the authenticated user, only when that user's profile has the `seller` role. It includes customer contact details, so test only with fictional values.
 
 Both files are drafts. In particular, the first migration grants no browser writes. The schema does not yet provision profiles from Supabase Auth, provide trusted admin role assignment, implement seller inventory changes, implement checkout or payment, or add complete order fulfillment and reporting flows. The seller query and its access boundaries have not been independently tested.
+
+`supabase/seed.sql` adds fictional local buyer and seller identities, products, orders, order items, and a review. Its fixed IDs and timestamps plus upserts make repeated local resets deterministic. Seed identities use reserved `.invalid` email addresses and empty passwords; they are illustrative records, not sign-in accounts. The SQL guard blocks ordinary hosted projects, but the file is strictly for a disposable local Supabase database and must never be run against production or a database containing real data.
 
 ## Validation and tests
 
